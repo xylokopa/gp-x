@@ -1,4 +1,4 @@
-// gpxmap_add1.js
+// gpxmap_add1_03.js  47.98874/7.85619 https://www.google.com/maps/@44.064146,5.979978,13z/data=!3m1!1e3
 
 "use strict";
 //Alt: https://sgx.geodatenzentrum.de/wmts_topplus_open/...Neu: https://wheregroup.com{z}/{x}/{y}.png
@@ -22,36 +22,35 @@ JS.Map = function(makemap) {
 
 	// Map anlegen
 
-      const mycp = '<a href="https://google.com" title="gm">GM</a> | ';
+      const mycp = '<a href="https://xylokopa.github.io" title="gm">IO</a> | ';
 
       this.baseLayers = {}; 
 
-      this.baseLayers["Open Topo"] = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
+      this.baseLayers["OSM"] = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
 	    maxZoom: 17,
 	    attribution: mycp+'<a href="https://opentopomap.org">OpenTopo</a>',
 	    referrerPolicy: 'strict-origin'
       });
 
-      this.baseLayers["Satellit"] = L.tileLayer('https://arcgisonline.com{z}/{y}/{x}', {
-	    maxZoom: 21,
-	    attribution: mycp+'<a href="https://esri.com">Esri</a>',
-	    referrerPolicy: 'strict-origin'
-      });
-
-      this.baseLayers["OSM"] = L.tileLayer('https://{s}://{z}/{x}/{y}{r}.png', {
-	    maxZoom: 20,
-	    attribution: mycp+'&copy; <a href="https://openstreetmap.org">OpenStreetMap</a> contributors &copy; <a href="https://carto.com">CARTO</a>'
-      });
-
-      this.baseLayers["OSMDE"] = L.tileLayer('https://{s}://{z}/{x}/{y}{r}.png', {
-	    maxZoom: 20,
-          attribution: mycp+'&copy; <a href="https://openstreetmap.org">OpenStreetMap</a> contributors &copy; <a href="https://carto.com">CARTO</a>'
-      });
-
-
-	this.baseLayers["TopPlusOpen"] = L.tileLayer('https://sgx.geodatenzentrum.de/wmts_topplus_open/tile/1.0.0/web/default/WEBMERCATOR/{z}/{y}/{x}.png', {
-		maxZoom: 18,
-		attribution: mycp+'<a href="https://www.bkg.bund.de/SharedDocs/Produktinformationen/BKG/DE/P-2017/170922-TopPlus-Web-Open.html">BKG</a>',referrerPolicy: 'strict-origin'});
+//      this.baseLayers["Satellit"] = L.tileLayer('https://arcgisonline.com{z}/{y}/{x}', {
+//	    maxZoom: 18,
+//	    attribution: mycp+'<a href="https://esri.com">Esri</a>',
+//	    referrerPolicy: 'strict-origin'
+//      });
+//
+//      this.baseLayers["Open Topo"] = L.tileLayer('https://openstreetmap.org{z}/{x}/{y}.png', {
+//	    maxZoom: 19,
+//	    attribution: mycp+'&copy; <a href="https://openstreetmap.org">OpenStreetMap</a> contributors'
+//      });
+//
+//      this.baseLayers["OSMDE"] = L.tileLayer('https://{s}://{z}/{x}/{y}{r}.png', {
+//	    maxZoom: 19,
+//          attribution: mycp+'&copy; <a href="https://openstreetmap.org">OpenStreetMap</a> contributors &copy; <a href="https://carto.com">CARTO</a>'
+//      });
+//
+//	this.baseLayers["TopPlusOpen"] = L.tileLayer('https://sgx.geodatenzentrum.de/wmts_topplus_open/tile/1.0.0/web/default/WEBMERCATOR/{z}/{y}/{x}.png', {
+//		maxZoom: 18,
+//		attribution: mycp+'<a href="https://www.bkg.bund.de/SharedDocs/Produktinformationen/BKG/DE/P-2017/170922-TopPlus-Web-Open.html">BKG</a>',referrerPolicy: 'strict-origin'});
 	
 // https://tileserver.4umaps.com/${z}/${x}/${y}.png
 // zoomlevel 16
@@ -79,14 +78,15 @@ JS.Map = function(makemap) {
 
 	this.baseLayers[JS.gpxmap.strings[JS.gpxmap.parameters.doclang].noMap]= L.tileLayer(JS.gpxmap.Path+"Icons/Grau256x256.png", { 
 		maxZoom: 22,
-		attribution: mycp,referrerPolicy: 'strict-origin'
+                attribution: mycp+'<a href="https://www.google.com/maps/@44.064146,5.979978,13z/data=!3m1!1e3" target="_blank" rel="noopener">GoogleMP</a>',
+	        referrerPolicy: 'strict-origin'
 	});
 
 	this.overlayLayers = {}; 
 
-	this.overlayLayers["Open Sea"] = L.tileLayer('https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png', {
-		attribution: '<a href="https://www.openseamap.org">OpenSeaMap</a>',referrerPolicy: 'strict-origin'
-	});
+//	this.overlayLayers["Open Sea"] = L.tileLayer('https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png', {
+//		attribution: '<a href="https://www.openseamap.org">OpenSeaMap</a>',referrerPolicy: 'strict-origin'
+//	});
 
 	this.overlayLayers["Hiking"] = L.tileLayer('https://tile.waymarkedtrails.org/hiking/{z}/{x}/{y}.png', {
 		attribution: '<a href="https://waymarkedtrails.org">Hiking</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC</a>)',referrerPolicy: 'strict-origin'

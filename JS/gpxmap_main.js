@@ -1,4 +1,4 @@
-// gpxmap_main.js  21-11-17
+// gpxmap_main_00.js  20-11-26
 
 "use strict";
 

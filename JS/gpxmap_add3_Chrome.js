@@ -1,9 +1,9 @@
-// gpxmap_add3.js
+// gpxmap_add3_Chrome_00.js  20-11-26
 
 "use strict";
 
 var JS = window.JS || {};
-JS.plot_version = 'gpxmap_add4.js 21-02-24';
+JS.plot_version = 'gpxmap_add4.js 20-11-26';
 console.info(JS.plot_version);
 
 // Math.log10 nicht von allen Browsern unterstuetzt

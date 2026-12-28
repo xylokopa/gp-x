@@ -1,4 +1,4 @@
-// gpxmap_add3.js
+// gpxmap_add3_Firefox_00.js  20-11-26
 
 "use strict";
 
