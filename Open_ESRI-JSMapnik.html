@@ -92,6 +92,7 @@ let MyMap,MyVect,spk,epk,trk,vect1,vect2,senkr,waagr;
        var Line =new Array(2000);
        var pkt_X=new Array(2000);var pkt_Y=new Array(2000);
        var pkt_Z=new Array(2000);var pkt_V=new Array(2000);
+OpenLayers.ImgPath = "JS/img/";
 //-------------------------------------------------------------------------------------------
 // init01    OSMRun called by Input-Button-Panel z-Hoehe,Open-Mapwahl,f-Textarea & Display-Screen
 //-------------------------------------------------------------------------------------------
@@ -111,7 +112,7 @@ function OSMinit(){document.getElementById("divMap").innerHTML = "" ;
 //-------------------------------------------------------------------------------------------
 // init03    OSMwahl called by OSMinit()
 //-------------------------------------------------------------------------------------------
-function OSMwahl(){ MapNr = MapNr + 1 ; if(MapNr>=10){MapNr=1};
+function OSMwahl(){ MapNr = MapNr + 1 ; if(MapNr>=7){MapNr=1};  // if(MapNr>=10){MapNr=1};
                     document.getElementById("Wahl").value = LTyp[MapNr]; 
                     document.getElementById("divMap").innerHTML = "" ;
                     tx = '<img src='+ZZ+'JS/img/'+LImg[MapNr]+ZZ+'>';
@@ -182,29 +183,29 @@ txtim=document.getElementById("txtim").value;
                     "http://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/${z}/${y}/${x}",
                     {sphericalMercator: true} );};
 
-      if(Mapwahl==6){document.getElementById("Wahl").value = "Cy";
-                     lmap = new OpenLayers.Layer.OSM( "CYCL",
-       			   ['https://a.tile.thunderforest.com/cycle/${z}/${x}/${y}.png?apikey=a8d11792531e4ff89fd5bccbdb43dfd5',
-                            'https://b.tile.thunderforest.com/cycle/${z}/${x}/${y}.png?apikey=a8d11792531e4ff89fd5bccbdb43dfd5',
-                            'https://c.tile.thunderforest.com/cycle/${z}/${x}/${y}.png?apikey=a8d11792531e4ff89fd5bccbdb43dfd5'])};
-
-      if(Mapwahl==7){document.getElementById("Wahl").value = "Ou";
-                     lmap = new OpenLayers.Layer.OSM( "OUTD",
-       			   ['https://a.tile.thunderforest.com/outdoors/${z}/${x}/${y}.png?apikey=a8d11792531e4ff89fd5bccbdb43dfd5',
-                            'https://b.tile.thunderforest.com/outdoors/${z}/${x}/${y}.png?apikey=a8d11792531e4ff89fd5bccbdb43dfd5',
-                            'https://c.tile.thunderforest.com/outdoors/${z}/${x}/${y}.png?apikey=a8d11792531e4ff89fd5bccbdb43dfd5'])};
-
-      if(Mapwahl==8){document.getElementById("Wahl").value = "Ou";
-                     lmap = new OpenLayers.Layer.OSM( "OUTD",
-       			   ['https://a.tile.thunderforest.com/landscape/${z}/${x}/${y}.png?apikey=a8d11792531e4ff89fd5bccbdb43dfd5',
-                            'https://b.tile.thunderforest.com/landscape/${z}/${x}/${y}.png?apikey=a8d11792531e4ff89fd5bccbdb43dfd5',
-                            'https://c.tile.thunderforest.com/landscape/${z}/${x}/${y}.png?apikey=a8d11792531e4ff89fd5bccbdb43dfd5'])};
-
-      if(Mapwahl==9){document.getElementById("Wahl").value = "Hu";
+      if(Mapwahl==6){document.getElementById("Wahl").value = "Hu";
                      lmap = new OpenLayers.Layer.OSM( "HUMI",
                             ["https://a.tile.openstreetmap.fr/hot/${z}/${x}/${y}.png",
                              "https://b.tile.openstreetmap.fr/hot/${z}/${x}/${y}.png",
                              "https://c.tile.openstreetmap.fr/hot/${z}/${x}/${y}.png"])};
+
+//      if(Mapwahl==7){document.getElementById("Wahl").value = "Cy";
+//                     lmap = new OpenLayers.Layer.OSM( "CYCL",
+//       			   ['https://a.tile.thunderforest.com/cycle/${z}/${x}/${y}.png?apikey=a8d11792531e4ff89fd5bccbdb43dfd5',
+//                            'https://b.tile.thunderforest.com/cycle/${z}/${x}/${y}.png?apikey=a8d11792531e4ff89fd5bccbdb43dfd5',
+//                            'https://c.tile.thunderforest.com/cycle/${z}/${x}/${y}.png?apikey=a8d11792531e4ff89fd5bccbdb43dfd5'])};
+//
+//      if(Mapwahl==8){document.getElementById("Wahl").value = "Ou";
+//                     lmap = new OpenLayers.Layer.OSM( "OUTD",
+//       			   ['https://a.tile.thunderforest.com/outdoors/${z}/${x}/${y}.png?apikey=a8d11792531e4ff89fd5bccbdb43dfd5',
+//                            'https://b.tile.thunderforest.com/outdoors/${z}/${x}/${y}.png?apikey=a8d11792531e4ff89fd5bccbdb43dfd5',
+//                            'https://c.tile.thunderforest.com/outdoors/${z}/${x}/${y}.png?apikey=a8d11792531e4ff89fd5bccbdb43dfd5'])};
+//
+//      if(Mapwahl==9){document.getElementById("Wahl").value = "Ou";
+//                     lmap = new OpenLayers.Layer.OSM( "OUTD",
+//       			   ['https://a.tile.thunderforest.com/landscape/${z}/${x}/${y}.png?apikey=a8d11792531e4ff89fd5bccbdb43dfd5',
+//                            'https://b.tile.thunderforest.com/landscape/${z}/${x}/${y}.png?apikey=a8d11792531e4ff89fd5bccbdb43dfd5',
+//                            'https://c.tile.thunderforest.com/landscape/${z}/${x}/${y}.png?apikey=a8d11792531e4ff89fd5bccbdb43dfd5'])};
 
       MyMap.addLayers([lmap]);
 
