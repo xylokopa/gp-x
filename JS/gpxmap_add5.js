@@ -1,4 +1,4 @@
-// gpxmap_add5_00.js  20-11-26
+// gpxmap_add5.js
 
 "use strict";
 

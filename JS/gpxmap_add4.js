@@ -1,8 +1,8 @@
-// gpxmap_add4_00.js  20-11-26
+// gpxmap_add4.js
 
 "use strict";
 
-console.info("gpxmap_add4.js 20-11-26");
+console.info("gpxmap_add4.js 21-05-22");
 
 var JS = window.JS || {};
 
