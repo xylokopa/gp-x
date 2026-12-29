@@ -273,6 +273,7 @@ div.olLayerDiv {
     left: 14px;
 } 
 
+
 .olControlZoomPanel div {
     background-image: url(img/zoom-panel.png);
     position: absolute;
@@ -332,3 +333,11 @@ div.olLayerDiv {
 .olControlDragFeatureActive.olControlDragFeatureOver.olDragDown {
     cursor: -moz-grabbing;
 }
+
+.olControlMousePosition {
+    top: 10px;
+    left: 60px;
+    bottom: auto;
+    right: auto;
+} 
+
