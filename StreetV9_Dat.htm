@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<head>
+<title>Google-Maps-and-Street</title>
+<style>#b_url{width:50px;height:40px;background-color:aqua; border-radius:50%"};</style>
+<style>#b_clu{width:70px;height:40px;background-color:lime; border-radius:50%"};</style>
+<style>#b_cld{width:70px;height:40px;background-color:pink; border-radius:50%"};</style>
+<style>#b_lin{width:90px;height:40px;background-color:aqua; border-radius:50%"};</style>
+<style>#b_pik{width:65px;height:40px;background-color:pink; border-radius:50%"};</style>
+<style>#b_nxt{width:65px;height:40px;background-color:lime; border-radius:50%"};</style>
+<style>#b_tst{width:65px;height:40px;background-color:aqua; border-radius:50%"};</style>
+<style>#b_fil{width:65px;height:40px;background-color:aqua; border-radius:50%"};</style>
+<style>#b_Map{width:145px;height:40px;background-color:lime;border-radius:50%"};</style>
+
+<style>#c_nam{width:40px;height:20px;background-color:lime;border-radius:50%"};</style>
+<style>#c_lat{width:40px;height:20px;background-color:lime;border-radius:50%"};</style>
+<style>#c_lon{width:40px;height:20px;background-color:lime;border-radius:50%"};</style>
+<style>#c_hea{width:40px;height:20px;background-color:lime;border-radius:50%"};</style>
+<style>#c_pic{width:40px;height:20px;background-color:lime;border-radius:50%"};</style>
+<style>#c_for{width:40px;height:20px;background-color:lime;border-radius:50%"};</style>
+<style>#c_wid{width:40px;height:20px;background-color:lime;border-radius:50%"};</style>
+<style>#c_hei{width:40px;height:20px;background-color:lime;border-radius:50%"};</style>
+<style>#c_clx{width:40px;height:20px;background-color:lime;border-radius:50%"};</style>
+<style>#c_cop{width:40px;height:20px;background-color:lime;border-radius:50%"};</style>
+<style>#c_inc{width:40px;height:25px;background-color:lime;border-radius:50%"};</style>
+
+<style>
+input,table,button
+{font-size:20px;font-family:monospace,Courier New;}</style>
+<style>
+textarea
+{font-size:16px;font-family:monospace,Courier New;}</style>
+<style>textarea {border: none;}</style>
+</head>
+<script type="text/javascript">
+
+var na=new Array(254);la=new Array(254);lo=new Array(254);
+    hd=new Array(254);pi=new Array(254);fo=new Array(254)
+var Max = 73;
+
+na[1] = '6.Av. Ménelotte';la[1] = '+048.9242535';lo[1] = '+002.2594131';hd[1] = '099';pi[1] = '006';fo[1] = '015';
+na[2] = 'Balaruc Route__';la[2] = '+043.4503992';lo[2] = '+003.7063323';hd[2] = '180';pi[2] = '002';fo[2] = '045';
+na[3] = 'BalarucAout1967';la[3] = '+043.4412698';lo[3] = '+003.6773517';hd[3] = '124';pi[3] = '-02';fo[3] = '025';
+na[4] = 'Nice 27rueBarla';la[4] = '+043.7015195';lo[4] = '+007.2839253';hd[4] = '019';pi[4] = '-03';fo[4] = '025';
+na[5] = 'Vence StGermain';la[5] = '+043.7252354';lo[5] = '+007.0943492';hd[5] = '224';pi[5] = '-24';fo[5] = '075';
+na[6] = 'LeBois Renaud 1';la[6] = '+046.6061050';lo[6] = '+005.2385127';hd[6] = '349';pi[6] = '000';fo[6] = '025';
+na[7] = 'LeBois Renaud 2';la[7] = '+046.6069410';lo[7] = '+005.2373575';hd[7] = '002';pi[7] = '007';fo[7] = '025';
+na[8] = 'LeBois Renaud 3';la[8] = '+046.6084161';lo[8] = '+005.2353663';hd[8] = '355';pi[8] = '-05';fo[8] = '065';
+na[9] = 'Vichy Av.Lattre';la[9] = '+046.1300728';lo[9] = '+003.4161511';hd[9] = '065';pi[9] = '015';fo[9] = '075';
+na[10]= 'Thiers LycéeZay';la[10]= '+045.8643045';lo[10]= '+003.5306053';hd[10]= '186';pi[10]= '002';fo[10]= '075';
+na[11]= 'Lyon StJust Ly1';la[11]= '+045.7571011';lo[11]= '+004.8211795';hd[11]= '136';pi[11]= '002';fo[11]= '065';
+na[12]= 'Lyon StJust Ly2';la[12]= '+045.7559721';lo[12]= '+004.8151740';hd[12]= '207';pi[12]= '007';fo[12]= '075';
+na[13]= 'StAuban CNVV__1';la[13]= '+044.0640064';lo[13]= '+005.9899119';hd[13]= '223';pi[13]= '013';fo[13]= '075';
+na[14]= 'StAuban CNVV__2';la[14]= '+044.0616970';lo[14]= '+005.9890590';hd[14]= '198';pi[14]= '010';fo[14]= '055';
+na[15]= 'LesMéesChezOlga';la[15]= '+044.0410609';lo[15]= '+005.9943312';hd[15]= '344';pi[15]= '003';fo[15]= '045';
+na[16]= 'MontfortSudEcho';la[16]= '+044.0611327';lo[16]= '+005.9753066';hd[16]= '321';pi[16]= '011';fo[16]= '045';
+na[17]= 'Sommet de Lure_';la[17]= '+044.1225271';lo[17]= '+005.7903199';hd[17]= '092';pi[17]= '004';fo[17]= '065';
+na[18]= 'Malpas-Authon__';la[18]= '+044.2417698';lo[18]= '+006.0815958';hd[18]= '164';pi[18]= '010';fo[18]= '070';
+na[19]= 'AuribeauPicOise';la[19]= '+044.1832740';lo[19]= '+006.1608255';hd[19]= '041';pi[19]= '-10';fo[19]= '070';
+na[20]= 'Carnivan Bay __';la[20]= '+052.1754116';lo[20]= '-006.8386849';hd[20]= '117';pi[20]= '-04';fo[20]= '045';
+na[21]= 'Fethard Tower__';la[21]= '+052.1765568';lo[21]= '-006.8309164';hd[21]= '157';pi[21]= '-02';fo[21]= '025';
+na[22]= 'Kozinova nr14__';la[22]= '+050.5427552';lo[22]= '+014.1326081';hd[22]= '038';pi[22]= '010';fo[22]= '015';
+na[23]= 'Odessa  coast__';la[23]= '+046.4782106';lo[23]= '+030.7652089';hd[23]= '005';pi[23]= '000';fo[23]= '075';
+na[24]= 'Odessa  parks__';la[24]= '+046.4793588';lo[24]= '+030.7612080';hd[24]= '160';pi[24]= '000';fo[24]= '075';
+na[25]= 'Sumy  bridge __';la[25]= '+050.9136252';lo[25]= '+034.8004859';hd[25]= '177';pi[25]= '006';fo[25]= '045';
+na[26]= 'Sumy  chapel __';la[26]= '+050.9122498';lo[26]= '+034.8010724';hd[26]= '209';pi[26]= '023';fo[26]= '075';
+na[27]= 'Charkiv panoram';la[27]= '+050.0045531';lo[27]= '+036.2339663';hd[27]= '270';pi[27]= '-20';fo[27]= '045';
+na[28]= 'Trostianets  __';la[28]= '+050.4812524';lo[28]= '+034.9668525';hd[28]= '337';pi[28]= '001';fo[28]= '075';
+na[29]= 'Belgorod     __';la[29]= '+050.5845882';lo[29]= '+036.6832725';hd[29]= '090';pi[29]= '000';fo[29]= '090';
+na[30]= 'Butcha-Yablunka';la[30]= '+050.5412560';lo[30]= '+030.2286840';hd[30]= '090';pi[30]= '000';fo[30]= '090';
+na[31]= 'Butcha-Vokzalna';la[31]= '+050.5431106';lo[31]= '+030.2274943';hd[31]= '319';pi[31]= '3.7';fo[31]= '075';
+na[32]= 'Izium   E40  __';la[32]= '+049.1892839';lo[32]= '+037.2759640';hd[32]= '296';pi[32]= '-27';fo[32]= '075';
+na[33]= 'Izium Panorama_';la[33]= '+049.1962800';lo[33]= '+037.2748917';hd[33]= '128';pi[33]= '-10';fo[33]= '075';
+na[34]= 'Severodonezk __';la[34]= '+048.8864125';lo[34]= '+038.4558482';hd[34]= '146';pi[34]= '-22';fo[34]= '075';
+na[35]= 'Slowjansk    __';la[35]= '+048.8523507';lo[35]= '+037.6059610';hd[35]= '032';pi[35]= '015';fo[35]= '075';
+na[36]= 'Kramatorsk BHF_';la[36]= '+048.7260142';lo[36]= '+037.5432656';hd[36]= '288';pi[36]= '018';fo[36]= '045';
+na[37]= 'Lysychansk   __';la[37]= '+048.8479069';lo[37]= '+038.2998609';hd[37]= '090';pi[37]= '000';fo[37]= '075';
+na[38]= 'Saporischia  __';la[38]= '+047.8717985';lo[38]= '+035.0818489';hd[38]= '149';pi[38]= '008';fo[38]= '075';
+na[39]= 'Enerhodar AKW__';la[39]= '+047.4998509';lo[39]= '+034.6133038';hd[39]= '049';pi[39]= '000';fo[39]= '075';
+na[40]= 'Cherson Maire__';la[40]= '+046.6402550';lo[40]= '+032.6147881';hd[40]= '062';pi[40]= '-12';fo[40]= '075';
+na[41]= 'Cherson Kanal__';la[41]= '+046.6288099';lo[41]= '+032.6206812';hd[41]= '187';pi[41]= '013';fo[41]= '075';
+na[42]= 'Cherson Tanke__';la[42]= '+046.6599360';lo[42]= '+032.5942714';hd[42]= '230';pi[42]= '010';fo[42]= '045';
+na[43]= 'Cherson Circle_';la[43]= '+046.6701974';lo[43]= '+032.6174336';hd[43]= '025';pi[43]= '000';fo[43]= '045';
+na[44]= 'Mykolajiw    __';la[44]= '+046.9786720';lo[44]= '+031.9955750';hd[44]= '108';pi[44]= '000';fo[44]= '045';
+na[45]= 'MariupolSeaside';la[45]= '+047.0803503';lo[45]= '+037.5413517';hd[45]= '047';pi[45]= '-02';fo[45]= '075';
+na[46]= 'Mariupol Epiztr';la[46]= '+047.0987333';lo[46]= '+037.5037361';hd[46]= '208';pi[46]= '-38';fo[46]= '075';
+na[47]= 'Mariupol Opera_';la[47]= '+047.0962578';lo[47]= '+037.5488676';hd[47]= '311';pi[47]= '9.7';fo[47]= '075';
+na[48]= 'Mariupol Bhf __';la[48]= '+047.0849528';lo[48]= '+037.5540950';hd[48]= '002';pi[48]= '-24';fo[48]= '055';
+na[49]= 'Mariupol Buildg';la[49]= '+047.1014672';lo[49]= '+037.5145957';hd[49]= '346';pi[49]= '-15';fo[49]= '045';
+na[50]= 'MariupolMigPark';la[50]= '+047.0999160';lo[50]= '+037.5142912';hd[50]= '012';pi[50]= '067';fo[50]= '045';
+na[51]= 'MariupolUnivers';la[51]= '+047.0987972';lo[51]= '+037.5270244';hd[51]= '049';pi[51]= '-40';fo[51]= '045';
+na[52]= 'Mariupol  2021_';la[52]= '+047.0848942';lo[52]= '+037.5405483';hd[52]= '190';pi[52]= '-30';fo[52]= '075';
+na[53]= 'Berdjansk 2021_';la[53]= '+046.7311823';lo[53]= '+036.8115984';hd[53]= '196';pi[53]= '-06';fo[53]= '045';
+na[54]= 'Berdjansk Sea__';la[54]= '+046.6333797';lo[54]= '+036.7498513';hd[54]= '284';pi[54]= '-80';fo[54]= '045';
+na[55]= 'Melitopol 2015_';la[55]= '+046.8428660';lo[55]= '+035.3613754';hd[55]= '044';pi[55]= '-10';fo[55]= '055';
+na[56]= 'FlühSteinrain_1';la[56]= '+047.4888361';lo[56]= '+007.4981525';hd[56]= '164';pi[56]= '011';fo[56]= '045';
+na[57]= 'HausSteinrain_2';la[57]= '+047.4872132';lo[57]= '+007.4977186';hd[57]= '172';pi[57]= '018';fo[57]= '065';
+na[58]= 'Steinrain n15_3';la[58]= '+047.4871349';lo[58]= '+007.4976588';hd[58]= '124';pi[58]= '-05';fo[58]= '075';
+na[59]= 'Steinrain n15_4';la[59]= '+047.4869074';lo[59]= '+007.4974727';hd[59]= '074';pi[59]= '002';fo[59]= '065';
+na[60]= 'Cht.Landskron_5';la[60]= '+047.4877783';lo[60]= '+007.4880550';hd[60]= '024';pi[60]= '-04';fo[60]= '075';
+na[61]= 'MariuAzovstal_1';la[61]= '+047.1015765';lo[61]= '+037.5701440';hd[61]= '253';pi[61]= '-07';fo[61]= '055';
+na[62]= 'MariuAzovstal_2';la[62]= '+047.1030812';lo[62]= '+037.6196515';hd[62]= '188';pi[62]= '006';fo[62]= '025';
+na[63]= 'MorjeAzovstal_3';la[63]= '+047.0892661';lo[63]= '+037.6488755';hd[63]= '317';pi[63]= '-18';fo[63]= '070';
+na[64]= 'MorjeAzovstal_4';la[64]= '+047.0900841';lo[64]= '+037.6493607';hd[64]= '143';pi[64]= '-02';fo[64]= '070';
+na[65]= 'MorjeAzovstal_5';la[65]= '+047.0914834';lo[65]= '+037.6972091';hd[65]= '296';pi[65]= '012';fo[65]= '070';
+na[66]= 'Pont B. Palissy';la[66]= '+045.7470046';lo[66]= '-000.6294999';hd[66]= '223';pi[66]= '000';fo[66]= '075';
+na[67]= 'LeParisien 37Eu';la[67]= '+045.7482837';lo[67]= '-000.6190805';hd[67]= '020';pi[67]= '-10';fo[67]= '015';
+na[68]= 'Charente Mrtime';la[68]= '+045.7422768';lo[68]= '-000.6177926';hd[68]= '146';pi[68]= '-02';fo[68]= '075';
+na[69]= 'Michèle Soline*';la[69]= '+045.7420655';lo[69]= '-000.6177571';hd[69]= '193';pi[69]= '-10';fo[69]= '015';
+na[70]= '2.12.1950Paris6';la[70]= '+045.7420655';lo[70]= '-000.6177571';hd[70]= '152';pi[70]= '003';fo[70]= '075';
+na[71]= '+Saintes18.8.17';la[71]= '+045.7424092';lo[71]= '-000.6177660';hd[71]= '180';pi[71]= '-02';fo[71]= '015';
+na[72]= 'à 758km et 251°';la[72]= '+045.7446025';lo[72]= '-000.6327480';hd[72]= '123';pi[72]= '028';fo[72]= '015';
+na[73] = 'EdouarJauffret';la[73]= '+043.0942859';lo[73]= '+005.8888986';hd[73]= '271';pi[73]= '-08';fo[73] ='015';
+
+//---------------------------------------------------------------------
+//           Code (c) RWK 11-04-2022 StreetV9_Dat.htm
+//---------------------------------------------------------------------
+    let name,breite,laenge,headng,pitchg,forvrd,path,popup; // global
+    let nam,lay,lox,hed,pit,fov,eid,hei,z,eq,qe,data;       // copies
+    let mi3,mi2,mi1,pl1,pl2,pl3;                            // & more
+    let cna,cla,clo,cha,cpi,cfo,cwi,che,clx,cop,inc;        // checks
+    var start=0;         // textarea-output-linecount
+    var idx = 0         ;// index-as-number // Variant 3
+
+    var bwid = "600";    // global-default-popup-size 
+    var bhei = "400";    // Alt : bwid=850 ; bhei=800
+       
+//---------------------------------------------------------------------
+//           actual-index readout of global Street-Data
+//---------------------------------------------------------------------
+function Set(){  
+    name   = na[idx];// global
+    breite = la[idx];
+    laenge = lo[idx];
+    headng = hd[idx];
+    pitchg = pi[idx];
+    forvrd = fo[idx];
+    lay=breite;lox=laenge;hed=headng;pit=pitchg;
+    fov=forvrd;wid=bwid;hei=bhei; // copies
+    }
+//---------------------------------------------------------------------
+//    Checked-street-Data for actual-index via Set() and popup Street()
+//---------------------------------------------------------------------
+function chk(){
+    cna=(document.getElementById("c_nam").checked);
+    cla=(document.getElementById("c_lat").checked);
+    clo=(document.getElementById("c_lon").checked);
+    cha=(document.getElementById("c_hea").checked);
+    cpi=(document.getElementById("c_pic").checked);
+    cfo=(document.getElementById("c_for").checked);
+    cwi=(document.getElementById("c_wid").checked);
+    che=(document.getElementById("c_hei").checked);
+    clx=(document.getElementById("c_clx").checked);
+    cop=(document.getElementById("c_cop").checked);
+    inc=(document.getElementById("c_inc").checked);
+    if (inc) {document.getElementById("b_nxt").value="next"} 
+        else {document.getElementById("b_nxt").value="back"};   
+};
+function Dsp(){
+    mi3=idx-3;mi2=idx-2;mi1=idx-1,pl1=idx+1;pl2=idx+2;pl3=idx+3;  
+    if ( mi3<1 ){mi3=mi3+Max};
+    if ( mi2<1 ){mi2=mi2+Max};
+    if ( mi1<1 ){mi1=mi1+Max};
+    if (pl1>Max){pl1=pl1-Max};
+    if (pl2>Max){pl2=pl2-Max};
+    if (pl3>Max){pl3=pl3-Max};
+    document.getElementById("mi2").value= mi2;
+    document.getElementById("mi1").value= mi1;
+    document.getElementById("idx").value= idx;
+    document.getElementById("pl1").value= pl1;
+    document.getElementById("pl2").value= pl2;
+    z=mi3;dataline_z();document.iform.tm3.value=data+"\n";
+    z=mi2;dataline_z();document.iform.tm2.value=data+"\n";
+    z=mi1;dataline_z();document.iform.tm1.value=data+"\n";
+    z=idx;dataline_z();document.iform.tix.value=data+"\n";
+    z=pl1;dataline_z();document.iform.tp1.value=data+"\n";
+    z=pl2;dataline_z();document.iform.tp2.value=data+"\n";
+    z=pl3;dataline_z();document.iform.tp3.value=data+"\n";
+};
+
+function dataline_z(){data="";eq=" = ";
+    if (z>9){eq="= "};if (z>99){eq="="};
+    data = data + "na["+z+"]"+eq+"'"+na[z];
+    data = data + "';"+"la["+z+"]"+eq+"'"+la[z]+"';"+"lo["+z+"]"+eq+"'"+lo[z]; 
+    data = data + "';"+"hd["+z+"]"+eq+"'"+hd[z]+"';"+"pi["+z+"]"+eq+"'"+pi[z];
+    data = data + "';"+"fo["+z+"]"+eq+"'"+fo[z]+"';";
+};
+function next() { start=0;chk();
+    inc=(document.getElementById("c_inc").checked);
+    if (inc) {idx=idx+1;if (idx>Max) {idx=1}}
+         else {idx=idx-1;if (idx<1) {idx=Max}};
+    Set();Dsp();
+
+    document.getElementById("i_pik").value = idx ;
+    if (cna){document.getElementById("i_nam").value=name};
+    if (cla){document.getElementById("i_lat").value=breite};
+    if (clo){document.getElementById("i_lon").value=laenge};
+    if (cha){document.getElementById("i_hea").value=headng};
+    if (cpi){document.getElementById("i_pic").value=pitchg};
+    if (cfo){document.getElementById("i_for").value=forvrd};
+    if (cwi){document.getElementById("i_wid").value=bwid};
+    if (che){document.getElementById("i_hei").value=bhei};
+    };
+
+function pik(){ 
+    var id = document.getElementById("i_pik").value;
+    if ((id>0)&&(id<Max)){ idx = id ; 
+    Set();
+    document.getElementById("i_pik").value = idx ;
+    if (cna){document.getElementById("i_nam").value=name};
+    if (cla){document.getElementById("i_lat").value=breite};
+    if (clo){document.getElementById("i_lon").value=laenge};
+    if (cha){document.getElementById("i_hea").value=headng};
+    if (cpi){document.getElementById("i_pic").value=pitchg};
+    if (cfo){document.getElementById("i_for").value=forvrd};
+    if (cwi){document.getElementById("i_wid").value=bwid};
+    if (che){document.getElementById("i_hei").value=bhei};
+    };
+    };
+//---------------------------------------------------------------------
+//       textarea-output-tools for read-out-variants of input-menu
+//---------------------------------------------------------------------
+function readinputline_z(){read();
+    data = data + "na["+z+"]"+eq+"'"+nam;
+    data = data + "';"+"la["+z+"]"+eq+"'"+lay+"';"+"lo["+z+"]"+eq+"'"+lox; 
+    data = data + "';"+"hd["+z+"]"+eq+"'"+hed+"';"+"pi["+z+"]"+eq+"'"+pit;
+    data = data + "';"+"fo["+z+"]"+eq+"'"+fov+"';";
+};
+
+function lin(){
+    z = document.getElementById("i_lin").value;
+    eq=" = "; data="";
+    if (z>9){ eq="= "};if (z>99){ eq="="};
+    readinputline_z();document.iform.txt.value=data+"\n";      
+    };
+
+function read(){
+    nam = document.getElementById("i_nam").value;
+    lay = document.getElementById("i_lat").value;
+    lox = document.getElementById("i_lon").value;
+    hed = document.getElementById("i_hea").value;
+    pit = document.getElementById("i_pic").value;
+    fov = document.getElementById("i_for").value;
+    wid = document.getElementById("i_wid").value;
+    hei = document.getElementById("i_hei").value;
+    };
+//---------------------------------------------------------------------
+//      URL-Filter-transfer from i_url to input-menu     
+//---------------------------------------------------------------------
+function filter() {
+    document.getElementById("i_nam").value="";
+    var iurl = document.getElementById("i_url").value;
+    var at = iurl.indexOf('@');
+    var co = iurl.indexOf(',');
+    document.getElementById("i_lat").value = iurl.slice(at+1,co);
+    iurl = iurl.slice(co+1)      //,iurl.length);
+    co = iurl.indexOf(',');
+    document.getElementById("i_lon").value = iurl.slice(0,co);
+    iurl = iurl.slice(co+1,iurl.length);
+    at = iurl.indexOf(',');co = iurl.indexOf('y,');
+    document.getElementById("i_for").value = iurl.slice(at+1,co);
+    iurl = iurl.slice(co+1,iurl.length);
+    at = iurl.indexOf(',');co = iurl.indexOf('h,');
+    document.getElementById("i_hea").value = iurl.slice(at+1,co);
+    iurl = iurl.slice(co+1,iurl.length);
+    at = iurl.indexOf(',');co = iurl.indexOf('t/');
+    document.getElementById("i_pic").value = iurl.slice(at+1,co)-90;
+    };
+//---------------------------------------------------------------------
+//       clear for i_url and textarea     
+//---------------------------------------------------------------------
+function clU() {document.getElementById("i_url").value = "";};
+function clR() {document.iform.txt.value = "";};   
+//---------------------------------------------------------------------
+//      diagnostic-output of actual window-location-path     
+//---------------------------------------------------------------------
+function loc() {document.getElementById("i_url").value = window.location.href };   
+//---------------------------------------------------------------------
+//      singular popup from Streetview-i_url-<input>editor-line   
+//---------------------------------------------------------------------
+function url() {
+    path=document.getElementById("i_url").value;
+    if (popup) {popup.close()}
+    popup = window.open(path,"_blank","left=175,width="+wid+",height="+hei);
+    popup.focus();
+    };   
+//---------------------------------------------------------------------
+//      singular popup or multiple pop_up with Streetview-output
+//---------------------------------------------------------------------
+function GooMap() { read();
+    clx = (document.getElementById("c_clx").checked);
+    path="https://www.google.com/maps/@"+lay+","+lox+",5337m/data=!3m1!1e3";
+    cop=(document.getElementById("c_cop").checked);
+    if (cop) {document.getElementById("i_url").value = path};
+    if (clx) {if (popup) {popup.close()};	
+               popup = window.open(path,"_blank","left=182,width="+wid+",height="+hei);
+               popup.focus();}
+    else { var pop_up = window.open(path,"_blank","left=182,width="+wid+",height="+hei);
+               pop_up.focus();}
+    };
+
+function Street() { read();
+    clx = (document.getElementById("c_clx").checked);
+    path="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint="+lay+"%2C"+lox+"&heading="+hed+"&pitch="+pit+"&fov="+fov;
+    cop=(document.getElementById("c_cop").checked);
+    if (cop) {document.getElementById("i_url").value = path};
+    if (clx) {if (popup) {popup.close()};	
+               popup = window.open(path,"_blank","left=182,width="+wid+",height="+hei);
+               popup.focus();}
+    else { var pop_up = window.open(path,"_blank","left=182,width="+wid+",height="+hei);
+               pop_up.focus();}
+    };
+function Init(){next();Dsp()}
+</script>
+<!-- ----------------------------------------------------------------->
+<!--  HTML-Form with Menu and Textarea                              -->
+<!-- ----------------------------------------------------------------->
+<html>
+<body onload="Init()">
+<form name=iform>
+<table><tr><td>
+<!-- ----------------------------------------------------------------->
+<!--  MENU with singular popup or multiple pop_up Streetview-output -->
+<!-- ----------------------------------------------------------------->
+<table><tr><td>url-syntax-explorer</td></tr>
+<tr><td><input id="i_url" value="" size="149"></td></tr>
+<tr><td>
+<table>
+<tr><td>
+<table bgcolor="#DDEEFF" cellpadding="0" cellspacing="0" border="0">
+<tr><td><input value="Url"  onClick="url()" id="b_url" type="button"></td>
+    <td><input value="clUrl"  onClick="clU()" id="b_clu" type="button"></td>
+    <td><input value="clEdt"  onClick="clR()" id="b_cld" type="button"></td>
+    <td><input value="linEdit" onClick="lin()" id="b_lin" type="button">
+        <input style="border:0px" id="i_lin" value="" size="2"></td></tr>
+
+<tr><td><input onchange="chk()" type="checkbox" id="c_clx" checked></td><td>clrPop</td>
+    <td><input type="checkbox" id="c_nam" checked>n</td>
+    <td><input id="i_nam" value="" size="12"></td></tr>
+<tr><td><input onchange="chk()" type="checkbox" id="c_cop" checked></td><td>cop2U</td>
+    <td><input onchange="chk()" type="checkbox" id="c_lat" checked>y</td>
+    <td><input id="i_lat" value="" size="12"></td></tr>
+<tr><td>&nbsp;lon</td><td>#</td>
+    <td><input onchange="chk()" type="checkbox" id="c_lon" checked>x</td>
+    <td><input id="i_lon" value="" size="12"></td></tr>
+<tr><td>&nbsp;hea</td><td>#</td>
+    <td><input onchange="chk()" type="checkbox" id="c_hea" checked>h</td>
+    <td><input id="i_hea" value="" size="4">
+     i-2&nbsp;<input style="border:0px" id="mi2" value="m2" size="2"></td></tr>
+<tr><td>&nbsp;pit</td><td>#</td>
+    <td><input onchange="chk()" type="checkbox" id="c_pic" checked>t</td>
+    <td><input id="i_pic" value="" size="4">
+     i-1&nbsp;<input style="border:0px" id="mi1" value="m1" size="2"></td></tr>
+<tr><td>&nbsp;fov</td><td>#</td>
+    <td><input onchange="chk()" type="checkbox" id="c_for" checked>y</td>
+    <td><input id="i_for" value="" size="4">
+     idx&nbsp;<input style="border:0px" id="idx" value="id" size="2"></td></tr>
+<tr><td><input value="pik"  onClick="pik()"   id="b_pik" type="button"></td>
+    <td><input style="border:0px" id="i_pik" value="" size="4"></td>
+    <td><input onchange="chk()" type="checkbox" id="c_wid" checked>W</td>
+    <td><input id="i_wid" value="" size="4">
+     i+1&nbsp;<input style="border:0px" id="pl1" value="p1" size="2"></td></tr>
+<tr><td><input onchange="chk()" type="checkbox" id="c_inc" checked></td><td>goto:</td>
+    <td><input onchange="chk()" type="checkbox" id="c_hei" checked>H</td>
+    <td><input id="i_hei" value="" size="4">
+     i+2&nbsp;<input style="border:0px" id="pl2" value="p2" size="2"></td></tr>
+
+<tr><td><input value="next" onClick="next()"   id="b_nxt" type="button"></td>
+    <td><input value="map"  onClick="GooMap()" id="b_tst" type="button"></td>
+    <td><input value="filt" onClick="filter()" id="b_fil" type="button"></td>
+    <td><input value="open street" onClick="Street()" id="b_Map" type="button"></td></tr>
+</table>
+</td>
+<!-- ----------------------------------------------------------------->
+<!--      TEXTAREA as StreetDaT.js Line-Editor                      -->
+<!-- ----------------------------------------------------------------->
+<td>
+<table><tr bgcolor="#DDEEFF"><td><TEXTAREA id="txt" rows="2" cols="114" wrap="virtual"></TEXTAREA></td><tr>
+       <tr><td><TEXTAREA id="tm3" rows="1" cols="114" wrap="virtual"></TEXTAREA></td><tr>
+       <tr><td><TEXTAREA id="tm2" rows="1" cols="114" wrap="virtual"></TEXTAREA></td><tr>
+       <tr><td><TEXTAREA id="tm1" rows="1" cols="114" wrap="virtual"></TEXTAREA></td><tr>
+       <tr bgcolor="#000000"><td><TEXTAREA id="tix" rows="1" cols="114" wrap="virtual"></TEXTAREA></td><tr>
+       <tr><td><TEXTAREA id="tp1" rows="1" cols="114" wrap="virtual"></TEXTAREA></td><tr>
+       <tr><td><TEXTAREA id="tp2" rows="1" cols="114" wrap="virtual"></TEXTAREA></td><tr>
+       <tr><td><TEXTAREA id="tp3" rows="1" cols="114" wrap="virtual"></TEXTAREA></td><tr>
+</table>
+</td></tr></table>
+</td></tr></table>
+</form>
+</body>
+</html>

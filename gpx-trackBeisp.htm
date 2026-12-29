@@ -1,0 +1,41 @@
+<!DOCTYPE html> 
+<html lang="de"> 
+	<head> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta charset="utf-8"> 
+		<title>GPX-Auswertung</title>
+		<script>
+			var Shtrcmt = true;
+			var Arrowtrack = true;
+			var Arrowtrackcol = "#ff0"
+		</script>
+		<script src="js/gpxmap_main.js"></script>
+		<style>
+			html, body { height:100%; padding-right:0 }
+			.map {width:100%;height:100%}
+			@media screen and (min-width:700px) {
+				.text { display:inline-block; vertical-align: top; padding-right:1em; width:25%; margin:0 }
+				.map { display:inline-block; width: 72%; width:calc(100% - 25px); height:95%; height:calc(100% - 10px); margin:0; padding:0 }
+			}
+		</style>
+	</head>
+	<body>
+		<div class="text1">
+			<select class="gpxview">
+				<option value="map:gpx-trak0.gpx:gelaende" selected="selected">[0] 2016-03-15 J3cD-ENEF 52min</option>
+				<option value="map:gpx-trak1.gpx:gelaende">[1] 2016-04-14 2c FCFDU 217min</option>
+				<option value="map:gpx-trak2.gpx:gelaende">[2] 2017-04-12 Ar FCJAE 184min</option>
+				<option value="map:gpx-trak3.gpx:gelaende">[3] 2017-04-14 Peg FCHLM 51min</option>
+                  	<option value="map:gpx-trak4.gpx:gelaende">[4] 2017-06-11 DG300 FG 132min</option>
+				<option value="map:gpx-trak5.gpx:gelaende">[5] 2018-06-15 AlphaT FP 59min</option>
+				<option value="map:gpx-trak6.gpx:gelaende">[6] 2018-06-15 AlphaT FP 42min</option>
+				<option value="map:gpx-trak7.gpx:gelaende">[7] 2019-03-09 Aquila GN 52min</option>
+				<option value="map:gpx-trak8.gpx:gelaende">[8] 2021-03-09 WT9 DESFG 31min</option>
+                        <option value="map:gpx-trak9.gpx:gelaende">[9] 2023-03-17 Aquila GN 62min</option>
+
+			</select>
+		</div>
+            
+		<div id="map" class="map gpxview:gpx-trak0.gpx:gelaende"></div>
+	</body>
+</html>
