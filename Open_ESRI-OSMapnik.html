@@ -1,0 +1,1136 @@
+
+<!DOCTYPE html>
+<head>
+<title>Open_ESRI-OSMapnik.html 270101</title>
+<style>#Mrun{width:60px;height:40px;background-color:red ;  border-radius:50%"};</style>
+<style>#Swit{width:25px;height:40px;background-color:aqua;  border-radius:50%"};</style>
+<style>#Wahl{width:45px;height:40px;background-color:lime;  border-radius:50%"};</style>
+<style>#Trak{width:45px;height:40px;background-color:teal;  border-radius:50%"};</style>
+<style>#eXc {width:46px;height:40px;background-color:red ;  border-radius:50%"};</style>
+<style>#Vec {width:45px;height:40px;background-color:teal;  border-radius:50%"};</style>
+<style>#Pik {width:45px;height:40px;background-color:teal;  border-radius:50%"};</style>
+<style>#Rst {width:45px;height:40px;background-color:lime;  border-radius:50%"};</style>
+<style>#Gpx {width:45px;height:40px;background-color:aqua;  border-radius:50%"};</style>
+<style>#Stp {width:45px;height:40px;background-color:aqua;  border-radius:50%"};</style>
+<style>#HI  {width:45px;height:40px;background-color:lime;  border-radius:50%"};</style>
+<style>#LO  {width:45px;height:40px;background-color:teal;  border-radius:50%"};</style>
+<style>#ES  {width:45px;height:40px;background-color:pink;  border-radius:50%"};</style>
+<style>#NO  {width:45px;height:40px;background-color:silver;border-radius:50%"};</style>
+<style>#WE  {width:45px;height:40px;background-color:silver;border-radius:50%"};</style>
+<style>#SU  {width:45px;height:40px;background-color:silver;border-radius:50%"};</style>
+<style>select {font-size:12px;color:red;font-weight:bold;font-family:Arial;};</style>
+<style>textarea {font-size:12px;color:red;font-weight:bold;font-family:Arial;};</style>
+
+
+<style>
+input,table,button
+{font-size:16px;font-weight:bold;font-family:Arial;}</style>
+<script type="text/javascript" src="JS/OpenLayer.js"></script>
+<script type="text/javascript" src="JS/OpenStreet.js"></script>
+<script type="text/javascript" src="JS/Coords.js"></script>
+<script type="text/javascript">
+//------------------------------------------------------------------------------------------------------------------------------
+//           Code (c) RWK - 2007-2022            Update 29-05-2022 Restruct 25-12-2024
+//           Main script vars and subroutine-groups
+//           init:01--07  display:08--12  navigate:13--17  tracking:18--25 calc-additum:26
+//------------------------------------------------------------------------------------------------------------------------------
+var stp=new Array(20000);
+   LTyp=new Array(10);
+   LImg=new Array(10);
+     PX=new Array(20000);
+     PY=new Array(20000);
+LTyp[1]="Mn";LTyp[2]="Im";LTyp[3]="Ot";LTyp[4]="St";
+LTyp[5]="To";LTyp[6]="Cy";LTyp[7]="Ou";LTyp[8]="Ou";
+LTyp[9]="Hu";
+LImg[1]="LImg1.jpg";LImg[2]="LImg2.jpg";LImg[3]="LImg3.jpg";LImg[4]="LImg4.jpg";
+LImg[5]="LImg5.jpg";LImg[6]="LImg6.jpg";LImg[7]="LImg7.jpg";LImg[8]="LImg8.jpg";
+LImg[9]="LImg9.jpg";
+
+let MyMap,MyVect,spk,epk,trk,vect1,vect2,senkr,waagr;
+       var breite = 47.95857;
+       var laenge = 8.75497;
+       var old_breite = 48.066;
+       var old_laenge = 8.57123;
+       var dlt = 0.01;
+       var Clk = 0;
+       var Clk_x = laenge;
+       var Clk_y = breite; 
+       var fall = 0;
+       var wert = 0;
+       var distanz = 1234;
+       var zeit = "0";
+       var distsum = 0;
+       var azimut = 90;
+       var azi = "0";
+       var gazi= "0";
+       var v_gnd  = 10;
+       var hoehe  = 11;
+       var txt = "...";
+       var anf = "";
+       var ZZ= "\u0022";
+       var tx1="<trkpt lat="+"\u0022" ;
+       var tx2="\u0022"+" lon="+"\u0022";
+       var tx3="\u0022"+" ><ele>";
+       var txdat="2022-10-05T"; 
+       var txtim="12:00:00"; 
+       var zeitsum = "00:00:00";
+       var uhrsum = "00:00:00";
+       var tx4="</ele><time>";
+       var tx5="Z</time></trkpt>";
+       var gpx1="<?xml version="+"\u0022"+"1.0"+"\u0022"+" encoding="+"\u0022"+"UTF-8"+"\u0022"+"?>";
+       var gpx2="<gpx xmlns="+"\u0022"+"http://www.topografix.com/GPX/1/1"+"\u0022"+">";
+       var gpx3="<trk><name>Test.gpx</name><trkseg>//Pzal=";
+       var gpx4="</trkseg></trk></gpx>"; 
+       var swi= 2; 
+       var swz=1;
+       var pct=1;
+       var minu=0;var sek=0;var min=0; // var stu=0;var seksum=0;var minsum=0;var stusum=0;
+       var fhoe=0;var fuss=0;
+       var MapNr = 0;
+       var countOpen = 0;
+       var lat=0 ; var lon=0 ; var Ocolr = "#ff0000" ; var pik = 0;
+       var Line =new Array(2000);
+       var pkt_X=new Array(2000);var pkt_Y=new Array(2000);
+       var pkt_Z=new Array(2000);var pkt_V=new Array(2000);
+OpenLayers.ImgPath = "JS/img/";
+//-------------------------------------------------------------------------------------------
+// init01    OSMRun called by Input-Button-Panel z-Hoehe,Open-Mapwahl,f-Textarea & Display-Screen
+//-------------------------------------------------------------------------------------------
+function OSMrun(){document.getElementById("divMap").innerHTML = "";OSMyMap(MapNr);
+                   countOpen=countOpen+1;document.getElementById("Lay").value = countOpen  };
+//-------------------------------------------------------------------------------------------
+// init02    OSMInit called by body-onload
+//-------------------------------------------------------------------------------------------
+function OSMinit(){document.getElementById("divMap").innerHTML = "" ;
+                   tx = '<img src='+ZZ+'JS/img/'+LImg[MapNr]+ZZ+'>';
+                   document.getElementById("divMap").innerHTML = tx;
+                   document.getElementById("txtim").value = txtim;
+                   txtim=document.getElementById("txtim").value;
+                   // document.OSMform.test.value=dzeit(txtim)+"\n"+txzeit(eval(dzeit(txtim))); // Test
+                   OSMwahl();
+};
+//-------------------------------------------------------------------------------------------
+// init03    OSMwahl called by OSMinit()
+//-------------------------------------------------------------------------------------------
+function OSMwahl(){ MapNr = MapNr + 1 ; if(MapNr>=7){MapNr=1};  // if(MapNr>=10){MapNr=1};
+                    document.getElementById("Wahl").value = LTyp[MapNr]; 
+                    document.getElementById("divMap").innerHTML = "" ;
+                    tx = '<img src='+ZZ+'JS/img/'+LImg[MapNr]+ZZ+'>';
+                    document.getElementById("divMap").innerHTML = tx;
+                    document.getElementById("osm").value = MapNr;
+};
+//-------------------------------------------------------------------------------------------
+// init04    OSMyMap(Mapwahl) called by OSMRun()
+//-------------------------------------------------------------------------------------------
+function OSMyMap(Mapwahl){
+
+document.getElementById("osm").value=Mapwahl;
+txdat=document.getElementById("txdat").value;
+txtim=document.getElementById("txtim").value;
+
+
+       document.getElementById("text").value="trkp-table"+'\n'+"max.400"+'\n'+"Clear:CL"+'\n';
+       document.getElementById("punkte").value="input track incl.header HD"+'\n'+"or other html-template"+'\n'+"Clear:CL"+'\n';
+       document.getElementById("strecken").value="vect-table"+'\n'+"Clear:CL"+'\n'+'im PL-Test bis ~ 400 pkte'+'\n'+'min.Abst.~250m';
+       document.getElementById("NewLat").value=breite;
+       document.getElementById("NewLng").value=laenge;
+       document.getElementById("OldLat").value=old_breite;//
+       document.getElementById("OldLng").value=old_laenge;//
+
+              MyMap = new OpenLayers.Map 
+              ("divMap", 
+              {controls:[new OpenLayers.Control.MousePosition({
+               prefix: '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input id=\"Posi\" value=\"',
+		   suffix: '\" align=\"top\" size=\"22\">',
+               separator: '         ',
+		   numDigits: 6,  emptyString:''}),
+               new OpenLayers.Control.Navigation(),
+               new OpenLayers.Control.PanZoom(),              
+               new OpenLayers.Control.Attribution()],
+               maxExtent: new OpenLayers.Bounds(-20037508.34,-20037508.34,20037508.34,20037508.34),
+               maxResolution: 156543.0399,
+               numZoomLevels: 19,
+               units: "m",
+               Mproj: new OpenLayers.Projection("EPSG:900913"),
+               displayProjection: new OpenLayers.Projection("EPSG:4326")
+               }
+               );
+      // https://forum.openstreetmap.org/viewtopic.php?id=59273
+
+      var lmap;
+      if(Mapwahl==1){document.getElementById("Wahl").value = "Mn";  
+                     lmap = new OpenLayers.Layer.OSM.Mapnik("Mapnik")};                  
+
+      if(Mapwahl==2){document.getElementById("Wahl").value = "Im";
+                     lmap = new OpenLayers.Layer.XYZ( "IMAGE",
+                    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}",
+                    {sphericalMercator: true} );};
+
+      if(Mapwahl==3){document.getElementById("Wahl").value = "Ot";
+                     lmap = new OpenLayers.Layer.XYZ( "OSMDE",
+                    ["https://a.tile.opentopomap.org/${z}/${x}/${y}.png",
+                     "https://b.tile.opentopomap.org/${z}/${x}/${y}.png",
+                     "https://c.tile.opentopomap.org/${z}/${x}/${y}.png"],
+                    {sphericalMercator: true} );};
+
+      if(Mapwahl==4){document.getElementById("Wahl").value = "St";
+                     lmap = new OpenLayers.Layer.XYZ( "STREET",
+                    "http://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/${z}/${y}/${x}",
+                    {sphericalMercator: true} );};
+
+      if(Mapwahl==5){document.getElementById("Wahl").value = "To"; 
+                     lmap = new OpenLayers.Layer.XYZ( "TOPO",
+                    "http://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/${z}/${y}/${x}",
+                    {sphericalMercator: true} );};
+
+      if(Mapwahl==6){document.getElementById("Wahl").value = "Hu";
+                     lmap = new OpenLayers.Layer.OSM( "HUMI",
+                            ["https://a.tile.openstreetmap.fr/hot/${z}/${x}/${y}.png",
+                             "https://b.tile.openstreetmap.fr/hot/${z}/${x}/${y}.png",
+                             "https://c.tile.openstreetmap.fr/hot/${z}/${x}/${y}.png"])};
+
+      MyMap.addLayers([lmap]);
+
+      //OSMtrack(?);
+
+      var MapLonLat = new OpenLayers.LonLat(laenge,breite).transform(MyMap.displayProjection, MyMap.Mproj);
+      MyMap.setCenter (MapLonLat,hoehe);document.getElementById("Hoe").value = MyMap.getZoom();
+
+      var StartIcon = [];var IconDaten = {};
+      IconDaten.icon=new OpenLayers.Icon("JS/img/StartIcon.png",new OpenLayers.Size(16,16),new OpenLayers.Pixel(-9,-8));StartIcon.push(IconDaten);
+
+      var AlleMarker = new OpenLayers.Layer.Markers("AlleMarker");MyMap.addLayer(AlleMarker);
+
+      MyVect= new OpenLayers.Layer.Vector();
+
+//----------------
+      dlt = DLA[hoehe];
+      OSMGrid(laenge,breite,dlt);
+//----------------
+// init05   Loop MyMap.events.register
+//-----------------
+                  MyMap.events.register('click',MyMap,function (e) {
+                  document.getElementById("Hoe").value = MyMap.getZoom();
+
+			var position = document.getElementById("Posi").value;
+			PX[Clk] = parseFloat(position.substr(0,12)).toFixed(6);  Clk_x=PX[Clk] ;
+                  PY[Clk] = parseFloat(position.substr(14,28)).toFixed(6); Clk_y=PY[Clk] ;
+
+                   
+                  var startXY = new OpenLayers.LonLat(Clk_x,Clk_y).transform(MyMap.displayProjection, MyMap.Mproj);
+      
+                  var stcol = "#0600bd" ; var stwi = 3;
+                  var style={strokeColor:stcol, strokeWidth:stwi};                                                               
+                  document.getElementById("pc").value = Clk;
+//-----------------
+//  Click-Anzeige Startpunkt
+//-----------------
+                  if (Clk==0) {
+                  document.OSMform.punkte.value="";document.OSMform.strecken.value="";
+                  document.OSMform.text.value="";  document.OSMform.test.value="";
+ 
+                  spk= new OpenLayers.Geometry.Point(PX[Clk],PY[Clk]).transform(MyMap.displayProjection, MyMap.Mproj);
+                  stp[0]= new OpenLayers.Feature.Vector(spk,{icon :"JS/img/StartIcon.png"});
+                  MyVect.addFeatures([stp[0]]);
+                  MyMap.addLayers([MyVect]);
+                  // Start-Anzeige :
+                  txt=("00000000"+pct).slice(-6);
+                  uhrsum = txtim ; // txzeit(eval(dzeit(txtim)+dzeit(zeitsum)));
+                  txt=txt+tx1+rund_6(Clk_y)+tx2+rund_6(Clk_x)+tx3+("0000"+fhoe).slice(-4)+".000"+tx4+txdat+uhrsum+tx5+("0000"+Math.floor(v_gnd)).slice(-4)+"kmh";                              
+                  document.OSMform.punkte.value=txt+"\n"  ;  
+                  anf='Startzeit/Ort/Hoehe/Geschw.            |';
+                  anf=anf+txtim+"|"+rond(Clk_y,5,-8)+"|"+rond(Clk_x,5,-8)+"|"+fhoe+"m|"+("000"+Math.floor(v_gnd)).slice(-3)+"km/h";
+                  document.OSMform.strecken.value=anf+"\n";
+                  document.getElementById("OldLat").value=Clk_y;document.getElementById("OldLng").value=Clk_x;
+                  if (swz == -1){ResetCalc()} 
+                  };
+//-----------------
+// Click-Anzeige Folgepunkt mit Strecke ab klick nr.2
+//-----------------
+                  if (Clk>=1) {
+                  Anzeige();
+                  spk= new OpenLayers.Geometry.Point(PX[(Clk-1)],PY[(Clk-1)]).transform(MyMap.displayProjection, MyMap.Mproj);
+                  epk= new OpenLayers.Geometry.Point(PX[Clk],PY[Clk]).transform(MyMap.displayProjection, MyMap.Mproj);
+                  trk= new OpenLayers.Geometry.LineString([spk,epk]);                  
+                  stp[Clk]= new OpenLayers.Feature.Vector(trk,{},style);
+                  MyVect.addFeatures([stp[Clk]]);
+                  }
+//-----------------
+//  Click-Zähler bis 999 Anzeige autoscroll 
+//-----------------
+                  punkte.scrollTop = punkte.scrollHeight;
+                  strecken.scrollTop = strecken.scrollHeight;
+                  Clk=Clk+1;
+                  pct=pct+1;
+                  if (Clk>=20000) {Clk=1};
+
+});
+//----------------End of OSMyMap(Mapwahl) var MyMap.events.register-------
+};
+//----------------End of OSMyMap(Mapwahl ---------------------------------
+//-------------------------------------------------------------------------------------------
+// init06    Anzeige called by OSMyMap over SWT-Switch-Status for Track-Editor Display
+//-------------------------------------------------------------------------------------------
+function Anzeige(){ 
+                  if (Clk==0){punkte.value="";strecken.value=""};
+                  document.getElementById("pc").value = Clk;
+
+                  OSMDist(Clk_x,Clk_y,PX[Clk-1],PY[Clk-1]);
+                  uhrsum = txzeit(eval(dzeit(txtim)+dzeit(zeitsum)));
+                  document.getElementById("dS").value=rond(distsum,1,-5)+"k|"+uhrsum;
+                  txt=("00000000"+rond((pct-1),0,-4)).slice(-6);
+                  txt=txt+"|"+rond(distanz,2,-6)+"k|"+azi;
+                  txt=txt+"|"+zeit+"|"+fuss+"ft|"+('000'+Math.floor(v_gnd)).slice(-3)+"kh|"+uhrsum;
+                  txt=txt+"|"+rond(Clk_y,5,-8)+"|"+rond(Clk_x,5,-8)+"|"+fhoe+"m|"+rond(distsum,1,-5)+"km";
+                  document.OSMform.strecken.value=document.OSMform.strecken.value+txt+"\n";
+                  txt=("00000000"+pct).slice(-6);
+                  txt=txt+tx1+rund_6(Clk_y)+tx2+rund_6(Clk_x)+tx3+("0000"+fhoe).slice(-4)+".000"+tx4+txdat+uhrsum+tx5+("0000"+Math.floor(v_gnd)).slice(-4)+"kmh";
+                  document.OSMform.punkte.value=document.OSMform.punkte.value+txt+"\n";
+};
+//-------------------------------------------------------------------------------------------
+// init07    Format() called by Input-Button-Panel z,Mapwahl,f-Textarea
+//-------------------------------------------------------------------------------------------
+function Format(){ //document.getElementById("Swit").value = swi;
+                   //OSMTaste(69);OSMTaste(86);
+      if ( swi == 0) {document.getElementById("Swit").value = swi;
+                       document.getElementById("divMap").style.zIndex="2";
+                       document.getElementById("Menu").style.zIndex="1";
+                       //document.getElementById("punkte").rows="14";
+                       //document.getElementById("strecken").rows="14";
+                       document.getElementById("divMap").style.width ="1800px";
+                       document.getElementById("divMap").style.height= "1000px";
+                       document.getElementById("Menu").style.height= "1000px"};
+      if ( swi == 1) {document.getElementById("Swit").value = swi;
+                       document.getElementById("divMap").style.zIndex="2";
+                       document.getElementById("Menu").style.zIndex="1";
+                       //document.getElementById("punkte").rows="14";
+                       //document.getElementById("strecken").rows="14";
+                       document.getElementById("divMap").style.width ="1800px";
+                       document.getElementById("divMap").style.height= "1000px";
+                       document.getElementById("Menu").style.height= "1000px"};
+      if ( swi == 2) {document.getElementById("Swit").value = swi;
+                       document.getElementById("divMap").style.zIndex="1";
+                       document.getElementById("Menu").style.zIndex="2";
+                       //document.getElementById("punkte").rows="14";
+                       //document.getElementById("strecken").rows="14";
+                       document.getElementById("divMap").style.width ="1800px";
+                       document.getElementById("divMap").style.height= "1000px";
+                       document.getElementById("Menu").style.height= "1000px"};
+      if ( swi == 3) {document.getElementById("Swit").value = swi;
+                       document.getElementById("divMap").style.zIndex="1";
+                       document.getElementById("Menu").style.zIndex="2";
+                       //document.getElementById("punkte").rows="4";
+                       //document.getElementById("strecken").rows="4";
+                       document.getElementById("divMap").style.width = "832px";
+                       document.getElementById("divMap").style.height= "550px";
+                       document.getElementById("Menu").style.height= "550px"};
+      if ( swi == 4) {document.getElementById("Swit").value = swi;
+                       document.getElementById("divMap").style.zIndex="2";
+                       document.getElementById("Menu").style.zIndex="1";
+                       //document.getElementById("punkte").rows="4";
+                       //document.getElementById("strecken").rows="4";
+                       document.getElementById("divMap").style.width = "832px";
+                       document.getElementById("divMap").style.height= "550px";
+                       document.getElementById("Menu").style.height= "550px"};
+                       swi = swi+1 ;if(swi>4){swi=0};
+};           
+//-------------------------------------------------------------------------------------------
+// display08  SWZ-Switch-Schalter called by Input-Button-Panel z,Mapwahl,f-Textarea  
+//-------------------------------------------------------------------------------------------
+function SWZ(){ swz= -swz;document.getElementById("SwZ").value ="";
+      if ( swz == -1) {document.getElementById("SwZ").value ="( + )";OSMSet()};
+      if ( swz == +1) {//Pop();//ResetCalc();
+                       document.getElementById("SwZ").value ="( - )";OSMSet()};
+};
+//-------------------------------------------------------------------------------------------
+// display09   OSMSet called by SWZ , OSMTaste , OSMExc , OSMOrg incl. NoGrid,OSMGrid
+//-------------------------------------------------------------------------------------------
+    function OSMSet(){
+    laenge=document.getElementById("NewLng").value;
+    breite=document.getElementById("NewLat").value;
+    MyMap.setCenter(new OpenLayers.LonLat(laenge,breite).transform(
+    new OpenLayers.Projection("EPSG:4326"), // 
+    new OpenLayers.Projection("EPSG:900913")),hoehe);
+    NoGrid();
+    dlt = DLA[hoehe];
+    OSMGrid(laenge,breite,dlt);
+    document.getElementById("Hoe").value = parseInt(MyMap.getZoom());
+    };
+//-------------------------------------------------------------------------------------------
+// display10   OSMDist called by OSMGrid und OSMyMap via Anzeige()
+//-------------------------------------------------------------------------------------------
+    function OSMDist(laeng1,breit1,laeng2,breit2) {   
+      var R = 6400 // latRadius; // km
+      var toRad = 0.017453293;
+      v_gnd=parseInt(document.getElementById("Vkmh").value);
+                     document.getElementById("Vkmh").value=v_gnd;
+      fhoe=Math.floor(parseInt(document.getElementById("Alti").value));
+                     document.getElementById("Alti").value=fhoe;
+
+                         var Ph1 = breit1*toRad;
+                         var Ph2 = breit2*toRad;
+                         var dPhi = Math.sqrt((breit1-breit2)*(breit1-breit2));
+                         var dLam = Math.sqrt((laeng1-laeng2)*(laeng1-laeng2));
+                         var x = dLam*toRad*Math.cos((Ph1+Ph2)/2);
+                         var y = dPhi*toRad;
+                         azimut = Math.round(10*Math.atan2(x,y)/toRad)/10;
+                         if(azimut=="NaN"){azimut=0.0001};
+                         if(azimut<=0){azimut=0.0001};
+
+                         distanz = Math.round(1000*Math.sqrt(x*x+y*y)*R)/1000;                      
+
+      min=Math.floor(distanz*6000/v_gnd)/100;sek=Math.floor(60*(min-Math.floor(distanz*60/v_gnd)));
+
+      zeit=rund(min,0)+"min"; zeit=("000"+Math.floor(min)).slice(-3)+":"+("00"+sek).slice(-2);
+      minu=minu+min;sek=Math.floor(60*(minu-Math.floor(minu)));
+      if(pct<=1){minu=0;sek=0;distsum=0} else {distsum=distsum+distanz};stu=Math.floor(minu/60);
+      // zeitsum = "00:00:00";
+      if (Math.floor(minu-stu*60) >= 0) {
+      zeitsum=("00"+stu).slice(-2)+":"+("00"+Math.floor(minu-stu*60)).slice(-2)+":"+("00"+sek).slice(-2); } ;       
+          
+      fall = 0;
+      if (breit1>breit2) { fall = 4 ; if (laeng1>laeng2) {fall = 1}};
+      if (breit1<breit2) { fall = 3 ; if (laeng1>laeng2) {fall = 2}};
+      if (fall==2) { azimut = 180 - azimut };
+      if (fall==3) { azimut = 180 + azimut };
+      if (fall==4) { azimut = 360 - azimut };
+      azi=rond(azimut,0,-3)+unescape("%B0");
+      gazi=rond(gaz(azimut),0,-3)+unescape("%B0");
+      fhoe=Math.floor(parseInt(document.getElementById("Alti").value));
+      fuss=("0000"+Math.floor(3.28084*fhoe)).slice(-4);
+      };
+//-------------------------------------------------------------------------------------------
+// display11   NoGrid called prior to OSMGrid by OSMSet 
+//-------------------------------------------------------------------------------------------
+    function NoGrid(){
+       vect2.removeFeatures([waagr]);vect1.removeFeatures([senkr]);
+    };
+//-------------------------------------------------------------------------------------------
+// display12  OSMGrid called following NoGrid by OSMSet 
+//-------------------------------------------------------------------------------------------
+    function OSMGrid(Glaenge,Gbreite,Gdlt){
+    if (swz == +1){//NoGrid();
+      var style = OpenLayers.Util.extend({}, OpenLayers.Feature.Vector.style['default']);
+      style.fillColor = '#cc33ff';
+      style.fillOpacity = 0.5;
+      style.strokeColor = '#cc33ff';
+      style.strokeWidth = 1;
+      var Gdl1= - Gdlt;
+      var Gdl2= Gdlt;
+      spkt= new OpenLayers.Geometry.Point(Glaenge,Gbreite - Gdl1).transform(MyMap.displayProjection, MyMap.Mproj);
+      epkt= new OpenLayers.Geometry.Point(Glaenge,Gbreite - Gdl2).transform(MyMap.displayProjection, MyMap.Mproj);
+      vect1= new OpenLayers.Layer.Vector();
+      senkr= new OpenLayers.Feature.Vector(new OpenLayers.Geometry.LineString([spkt,epkt]),null,style);
+      vect1.addFeatures([senkr]);MyMap.addLayers([vect1]);
+      spkt= new OpenLayers.Geometry.Point(Glaenge - Gdl2,Gbreite).transform(MyMap.displayProjection, MyMap.Mproj);
+      epkt= new OpenLayers.Geometry.Point(Glaenge - Gdl1,Gbreite).transform(MyMap.displayProjection, MyMap.Mproj);
+      vect2= new OpenLayers.Layer.Vector();
+      waagr= new OpenLayers.Feature.Vector(new OpenLayers.Geometry.LineString([spkt,epkt]),null,style);
+      vect2.addFeatures([waagr]);MyMap.addLayers([vect2]);
+
+      OSMDist(Glaenge,Gbreite,Glaenge - Gdlt,Gbreite);document.getElementById("Gdx").value=rund(distanz,2)+" km";
+      OSMDist(Glaenge,Gbreite,Glaenge,Gbreite - Gdlt);document.getElementById("Gdy").value=rund(distanz,2)+" km";     
+    }};
+//-------------------------------------------------------------------------------------------
+// navi13  OSMSprung by Option Value Spin Button <-- OSMGrid <-- NoGRid
+//-------------------------------------------------------------------------------------------
+    function OSMSprung(ziel){
+    breite=LPY[ziel];
+    laenge=LPX[ziel];
+    document.getElementById("NewLat").value = breite;
+    document.getElementById("NewLng").value = laenge;
+    hoehe=LPZ[ziel]; 
+    MyMap.setCenter(new OpenLayers.LonLat(laenge,breite).transform(
+    new OpenLayers.Projection("EPSG:4326"), // 
+    new OpenLayers.Projection("EPSG:900913")),hoehe);
+    dlt = DLA[hoehe];
+    OSMGrid(laenge,breite,dlt);};
+//-------------------------------------------------------------------------------------------
+// navi14   OSMExc by Exc-Button <-- OSMSet <--OSMGrid <-- NoGRid
+//-------------------------------------------------------------------------------------------
+    function OSMExc(){
+    var newbreite=parseFloat(document.getElementById("OldLat").value).toFixed(6);
+    var newlaenge=parseFloat(document.getElementById("OldLng").value).toFixed(6);
+    document.getElementById("OldLat").value = breite;
+    document.getElementById("OldLng").value = laenge;
+    var oldbreite=breite;breite=newbreite;
+    var oldlaenge=laenge;laenge=newlaenge;
+    document.getElementById("OldLat").value = oldbreite;
+    document.getElementById("OldLng").value = oldlaenge;
+    document.getElementById("NewLat").value = breite;
+    document.getElementById("NewLng").value = laenge;
+    OSMSet();
+    }
+//-------------------------------------------------------------------------------------------
+// navi15   GO1Map by G1-Button 
+//-----------------------------------------------------------Alti--1d100000.000--------------
+    function GO1Map() {
+    var lay=document.getElementById("NewLat").value;
+    var lox=document.getElementById("NewLng").value;
+    var yx=document.getElementById("NewLat").value +","+document.getElementById("NewLng").value;
+    var path="https://www.google.com/maps/@"+lay+","+lox+",5337m/data=!3m1!1e3";
+    //var popup = ;
+    window.open(path,"_blank","left=150,width=900,height=800");
+    //popup.focus();
+    };
+//-------------------------------------------------------------------------------------------
+// navi16   OSMOrg by Origin-Button <-- OSMSet prior to OSMGrid , NoGRid
+//-------------------------------------------------------------------------------------------
+    function OSMOrg(){
+    var origin = document.getElementById("Posi").value;
+    Clk_x = parseFloat(origin.substr(0,12)).toFixed(6) ; document.getElementById("NewLng").value=Clk_x;
+    Clk_y = parseFloat(origin.substr(14,28)).toFixed(6); document.getElementById("NewLat").value=Clk_y; 
+    OSMSet();
+    };
+//-------------------------------------------------------------------------------------------
+// navi17   OSMTaste called by Buttons Hi,Lo,E,W,N,S <-- OSMSet <-- NoGrid <-- OSMGrid 
+//-------------------------------------------------------------------------------------------
+    function OSMTaste(Tcode) {
+    hoehe  = parseInt(MyMap.getZoom());document.getElementById("Hoe").value = hoehe ;
+    if (Tcode==86) {
+        hoehe=parseInt(hoehe+1); if (hoehe>19) {hoehe=19;document.getElementById("Hoe").value = hoehe};
+        OSMSet();};
+    if (Tcode==69) {
+        hoehe=parseInt(hoehe-1); if (hoehe<2) {hoehe=2;document.getElementById("Hoe").value = hoehe};
+        OSMSet();};
+    if (Tcode==82) {
+        breity=eval(document.getElementById("NewLat").value);
+        offset=eval(DPY[hoehe]);
+        breity=eval(breity+offset);if (breity>90) {breity=90};
+        document.getElementById("NewLat").value=breity;
+        OSMSet();};
+    if (Tcode==67) {
+        breity=eval(document.getElementById("NewLat").value);
+        offset=eval(DPY[hoehe]);
+        breity=eval(breity-offset);if (breity>90) {breity=90};
+        document.getElementById("NewLat").value=breity;
+        OSMSet();};
+    if (Tcode==68) {
+        laengx=eval(document.getElementById("NewLng").value);
+        offset=eval(DPX[hoehe]);
+        laengx=eval(laengx-offset);if (laengx<-180) {laengx=-180};
+        document.getElementById("NewLng").value=laengx;
+        OSMSet();};
+    if (Tcode==70) {
+        laengx=eval(document.getElementById("NewLng").value);
+        offset=eval(DPX[hoehe]);
+        laengx=eval(laengx+offset);if (laengx>180) {laengx=180};
+        document.getElementById("NewLng").value=laengx;
+        OSMSet();};
+
+    };
+//-------------------------------------------------------------------------------------------
+// trak18  OSMTrack called by Button trk <-- MyMapAddControlScaleLineGeodesic 
+//-------------------------------------------------------------------------------------------
+function OSMtrack(){ var trak=document.getElementById("Plot").value;
+                     var stro=document.getElementById("Stro").value;
+                     var tcol=document.getElementById("Tcol").value;
+      var Utrk = "gpx-trak0.gpx";          old_breite=48.063139;old_laenge=8.567522;document.getElementById("Trk").value="2020-06-02";
+      if (trak==1) {Utrk = "gpx-trak1.gpx";old_breite=44.056885;old_laenge=5.993365;document.getElementById("Trk").value="2016-04-14"};
+      if (trak==2) {Utrk = "gpx-trak2.gpx";old_breite=44.056983;old_laenge=5.993711;document.getElementById("Trk").value="2017-04-12"};
+      if (trak==3) {Utrk = "gpx-trak3.gpx";old_breite=44.056958;old_laenge=5.993587;document.getElementById("Trk").value="2017-04-14"};
+      if (trak==4) {Utrk = "gpx-trak4.gpx";old_breite=48.103885;old_laenge=8.758208;document.getElementById("Trk").value="2017-06-10"};
+      if (trak==5) {Utrk = "gpx-trak5.gpx";old_breite=48.063182;old_laenge=8.567468;document.getElementById("Trk").value="2018-06-15"};
+      if (trak==6) {Utrk = "gpx-trak6.gpx";old_breite=48.064121;old_laenge=8.568872;document.getElementById("Trk").value="2018-06-15"};
+      if (trak==7) {Utrk = "gpx-trak7.gpx";old_breite=48.067949;old_laenge=8.574582;document.getElementById("Trk").value="2019-03-09"};
+      if (trak==8) {Utrk = "gpx-trak8.gpx";old_breite=48.064276;old_laenge=8.569064;document.getElementById("Trk").value="2020-09-20"};
+      if (trak==9) {Utrk = "gpx-trak9.gpx";old_breite=48.064231;old_laenge=8.569019;document.getElementById("Trk").value="2021-03-09"};
+      if (trak==10){Utrk = "tst.gpx"      ;old_breite=47.958570;old_laenge=8.754970;document.getElementById("Trk").value="2022-05-06"};
+
+         document.getElementById("OldLat").value=old_breite;//
+         document.getElementById("OldLng").value=old_laenge;//
+         var Ocolr = "#ff0000" ; if (tcol==0) {Ocolr = "#000000"};
+         if (tcol==2) {Ocolr = "#0000ff"};if (tcol==3) {Ocolr = "#00ff00"};if (tcol==4) {Ocolr = "#ff00ff"};
+         if (tcol==5) {Ocolr = "#848808"};if (tcol==6) {Ocolr = "#000080"};if (tcol==7) {Ocolr = "#ff8500"};
+
+
+MyMap.addControl(new OpenLayers.Control.ScaleLine({geodesic: true}));
+			var GPXVariable_1 = new OpenLayers.Layer.Vector("gpx-track", {
+				strategies: [new OpenLayers.Strategy.Fixed()],
+				protocol: new OpenLayers.Protocol.HTTP({
+					url: Utrk ,
+					format: new OpenLayers.Format.GPX()
+				}),
+				style: {strokeColor: Ocolr, strokeWidth: stro, strokeOpacity: 0.9},
+				projection: new OpenLayers.Projection("EPSG:4326")
+			});
+			MyMap.addLayer(GPXVariable_1);OSMExc();OSMSet()
+};
+//-------------------------------------------------------------------------------------------
+// trak19   PIK_Taste called by Button-Panel Track-Anzeige HD,BK,clr-BUTTON  Variante 8/ 29-05-2022
+//-------------------------------------------------------------------------------------------
+function PIK_Taste(){pik=1;PLO_Taste();pik=0};
+//-------------------------------------------------------------------------------------------
+// trak20   PLO_Taste called by PIK_Taste und Button-Panel Track-Anzeige HD,BK,clr-BUTTON                                 Variante 8 / 29-05-2022
+//-------------------------------------------------------------------------------------------
+function PLO_Taste(){ lat = 0;
+   function PLO(a,b){
+     lat= Line[a].indexOf('lat="'); pkt_Y[a]=Line[a].slice(lat+1,lat+12);
+     lon= Line[a].indexOf('lon="'); pkt_X[a]=Line[a].slice(lon+5,lon+16);
+
+     lat= Line[b].indexOf('lat="'); pkt_Y[b]=Line[b].slice(lat+1,lat+12);
+     lon= Line[b].indexOf('lon="'); pkt_X[b]=Line[b].slice(lon+5,lon+16);
+
+     if((pik==0)||(a==pnr)){AddVECT(pza,a,pkt_X[a],pkt_Y[a],pkt_X[b],pkt_Y[b],Ocolr,3)};
+
+                            EVALvct(pza,a,pkt_X[a],pkt_Y[a],pkt_X[b],pkt_Y[b]);
+
+     if((pik==1)&&(a==pnr))
+     {Texte.value = Texte.value + 'P'+a + ':  ' + pkt_X[a]+ ',' + pkt_Y[a] + '    ';
+      Texte.value = Texte.value + 'P'+b + ':  ' + pkt_X[b]+ ',' + pkt_Y[b] + '\n';
+      Texte.value = Texte.value + 'S'+a + ':  azi:'+azimut+'°  d:'+distanz+'km  dS:'+rond(distsum,1,-5)+'km  t:'+zeitsum+'  h:'+uhrsum+ '\n'};
+
+  };
+  //--------EndOfSubroutinePLO(a,b)---------------------------------------------------------
+txdat=document.getElementById("txdat").value;
+txtim=document.getElementById("txtim").value;
+var Pkten = document.getElementById("punkte");
+var Texte = document.getElementById("text");
+var Line = Pkten.value.split('<trkpt lat="');
+var pnr  = document.getElementById("pnr").value;
+var tcol=document.getElementById("Tcol").value;
+Ocolr = "#ff0000" ; if (tcol==0) {Ocolr = "#000000"};
+    if (tcol==2) {Ocolr = "#0000ff"};if (tcol==3) {Ocolr = "#00ff00"};if (tcol==4) {Ocolr = "#ff00ff"};
+    if (tcol==5) {Ocolr = "#848808"};if (tcol==6) {Ocolr = "#000080"};if (tcol==7) {Ocolr = "#ff8500"};
+
+lat=Line[0].indexOf('Pzal');Pzal=parseInt(Line[0].slice(lat+5,lat+11));
+Texte.value=Pzal;
+
+if((Pzal=='undefined')||(Pzal==0))
+{Pzal=0;document.getElementById("pc").value ='error'}
+else {
+
+var pza=parseInt(Pzal); 
+Texte.value = "" ; //  Line[0]+'\n'+'Pzal = ' + Pzal + '\n';
+var i = 0; 
+lat= Line[1].indexOf('lat="'); pkt_Y[1]=Line[1].slice(lat+1,lat+12);
+lon= Line[1].indexOf('lon="'); pkt_X[1]=Line[1].slice(lon+5,lon+16);
+while(i<=pza){  i = i + 1; j = i + 1;
+                document.getElementById("pc").value = i;             
+       PLO(i,j)
+   
+};// endofwhile
+};// endofelse
+  //,'#0600bd',3)
+};// endofPLO_Taste
+//-------------------------------------------------------------------------------------------
+// trak21  EVALvct called by PLO_Taste <--Button-Panel Track-Anzeige HD,BK,clr-BUTTON
+//-------------------------------------------------------------------------------------------
+function EVALvct(piz,idz,vonx,vony,bisx,bisy){ 
+                  if (idz==1){ minu=0;sek=0;distsum=0;document.OSMform.strecken.value="" };
+      var R = 6400 // latRadius; // km
+      var toRad = 0.017453293;
+      v_gnd=parseInt(document.getElementById("Vkmh").value);
+                     document.getElementById("Vkmh").value=v_gnd;
+      fhoe=Math.floor(parseInt(document.getElementById("Alti").value));
+                     document.getElementById("Alti").value=fhoe;
+                         var Ph1 = bisy*toRad;
+                         var Ph2 = vony*toRad;
+                         var dPhi = Math.sqrt((bisy-vony)*(bisy-vony));
+                         var dLam = Math.sqrt((bisx-vonx)*(bisx-vonx));
+                         var x = dLam*toRad*Math.cos((Ph1+Ph2)/2);
+                         var y = dPhi*toRad;
+                         azimut = Math.round(10*Math.atan2(x,y)/toRad)/10;
+                         distanz = Math.round(1000*Math.sqrt(x*x+y*y)*R)/1000;
+                         distsum = distsum+distanz;
+
+      min=Math.floor(distanz*6000/v_gnd)/100;sek=Math.floor(60*(min-Math.floor(distanz*60/v_gnd)));
+
+      zeit=rund(min,0)+"min"; zeit=("000"+Math.floor(min)).slice(-3)+":"+("00"+sek).slice(-2);
+      minu=minu+min;sek=Math.floor(60*(minu-Math.floor(minu)));
+      stu=Math.floor(minu/60);
+
+      if (Math.floor(minu-stu*60) >= 0) {
+      zeitsum=("00"+stu).slice(-2)+":"+("00"+Math.floor(minu-stu*60)).slice(-2)+":"+("00"+sek).slice(-2); } ;       
+          
+      fall = 0;
+      if (bisy>vony) { fall = 4 ; if (bisx>vonx) {fall = 1}};
+      if (bisy<vony) { fall = 3 ; if (bisx>vonx) {fall = 2}};
+      if (fall==2) { azimut = 180 - azimut };
+      if (fall==3) { azimut = 180 + azimut };
+      if (fall==4) { azimut = 360 - azimut };
+      azi=rond(azimut,0,-3)+unescape("%B0") ;
+      gazi=rond(gaz(azimut),0,-3)+unescape("%B0"); 
+
+      // if(azimut=='NaN'){azi='----';gazi='----'};
+
+      document.getElementById("Alti").value=fhoe;
+      fuss=("0000"+Math.floor(3.28084*fhoe)).slice(-4);
+            
+      // if(wert==0){wert=0.001};if(distanz=='NaN'){wert=0.001};if(distanz=='undefined'){wert=0.001};
+
+      uhrsum = txzeit(eval(dzeit(txtim)+dzeit(zeitsum)));
+
+      if(idz<=1) {anf=("000000"+idz).slice(-6);
+      anf=anf+tx1+rund_6(vony)+tx2+rund_6(vonx)+tx3+("0000"+fhoe).slice(-4)+".000"+tx4+txdat+txtim+tx5+("0000"+Math.floor(v_gnd)).slice(-4)+"km/h";
+      document.OSMform.test.value=anf+"\n";
+      anf='Startzeit/Ort/Hoehe/Geschw.            |';
+      anf=anf+txtim+"|"+rond(vony,5,-8)+"|"+rond(vonx,5,-8)+"|"+fhoe+"m|"+("000"+Math.floor(v_gnd)).slice(-3)+"km/h";
+      document.OSMform.strecken.value=anf+"\n";
+      };
+
+      txt=("00000000"+rond(idz,0,-4)).slice(-6);      
+      txt=txt+"|"+rond(distanz,2,-6)+"k|"+azi;     
+      txt=txt+"|"+zeit+"|"+fuss+"ft|"+('000'+Math.floor(v_gnd)).slice(-3)+"kh|"+uhrsum;
+      txt=txt+"|"+rond(bisy,5,-8)+"|"+rond(bisx,5,-8)+"|"+fhoe+"m|"+rond(distsum,1,-5)+"km";
+      document.OSMform.strecken.value=document.OSMform.strecken.value+txt+"\n";
+      document.getElementById("dS").value=rond(distsum,1,-5)+"k|"+zeitsum;
+
+      txt=("000000"+(idz+1)).slice(-6);
+      txt=txt+tx1+rund_6(bisy)+tx2+rund_6(bisx)+tx3+("0000"+fhoe).slice(-4)+".000"+tx4+txdat+uhrsum+tx5+("0000"+Math.floor(v_gnd)).slice(-4)+"kmh";
+      document.OSMform.test.value=document.OSMform.test.value+txt+"\n";
+
+      };
+//-------------------------------------------------------------------------------------------
+// trak22   AddVECT called by  PLO-Track-Editor und EVALvect
+//-------------------------------------------------------------------------------------------
+function AddVECT(pka,k,svx,svy,evx,evy,scol,swid){
+                  Clk_x=evx;Clk_y=evy;var kmax=pka-1; 
+                  var rot={strokeColor:scol,strokeWidth:swid};
+                  var scol= '#0600bd'; var swid =3;                
+                  var blu ={strokeColor:scol,strokeWidth:swid};
+                  var scol= '#ff00ff'; var swid =3;                
+                  var mag ={strokeColor:scol,strokeWidth:swid};
+                  var stil = rot; 
+
+                  svk= new OpenLayers.Geometry.Point(svx,svy).transform(MyMap.displayProjection, MyMap.Mproj);
+                  evk= new OpenLayers.Geometry.Point(evx,evy).transform(MyMap.displayProjection, MyMap.Mproj);
+                  var vect= new OpenLayers.Layer.Vector();
+                  vstr= new OpenLayers.Feature.Vector(new OpenLayers.Geometry.LineString([svk,evk]),{},stil);
+                  vect.addFeatures([vstr]);MyMap.addLayers([vect]);
+
+                  if(k==1){stil = blu; //<-- vector-marker-beginning;
+                  var vect= new OpenLayers.Layer.Vector();
+                      vstr= new OpenLayers.Feature.Vector(
+                            new OpenLayers.Geometry.Point(svx,svy).transform(MyMap.displayProjection, MyMap.Mproj),
+                           {description:'This'} ,
+                           {externalGraphic:'JS/img/yelo_big.png',graphicHeight:12,graphicWidth:11,graphicXOffset:-6,graphicYOffset:-6}
+                           );
+                  vect.addFeatures([vstr]);MyMap.addLayers([vect]); 
+                  };              
+                  if(k==kmax){stil = mag; //<-- vector-marker-beginning;
+                  var vect= new OpenLayers.Layer.Vector();
+                      vstr= new OpenLayers.Feature.Vector(
+                            new OpenLayers.Geometry.Point(evx,evy).transform(MyMap.displayProjection, MyMap.Mproj),
+                           {description:'This'} ,
+                           {externalGraphic:'JS/img/lime_big.png',graphicHeight:12,graphicWidth:11,graphicXOffset:-6,graphicYOffset:-6}
+                           );
+                  vect.addFeatures([vstr]);MyMap.addLayers([vect]); 
+                  };              
+};
+//-------------------EVALvect---Auswertung/Umrechnung von Zeitzaehler Format HH:MM:SS--------
+function tstu(txtz){return eval(txtz.slice(-8,-6))};
+function tmin(txtz){return eval(txtz.slice(-5,-3))};
+function tsek(txtz){return eval(txtz.slice(-2))};
+function dzeit(txtz){return eval(tstu(txtz)*3600+tmin(txtz)*60+tsek(txtz))};
+
+function txzeit(dzt){var dst=Math.floor(dzt/3600);dzt=dzt-3600*dst;
+                     var dmi=Math.floor(dzt/60)  ;dzt=dzt-60*dmi;   
+                     var dse=Math.floor(dzt);
+                     var txz=('00'+dst).slice(-2)+':'+('00'+dmi).slice(-2)+':'+('00'+dse).slice(-2);// if (dse==0){txz=txz+'0'};  
+                     return txz.slice(-8);
+                     };
+
+//-------------------------------------------------------------------------------------------
+// trak23   BakStep called by Button-Panel Track-Anzeige HD-Header BK-Backstep clr-CLEARBUTTON 
+//-------------------------------------------------------------------------------------------
+function BakStep(){  
+         if(Clk>0){pct=pct-1;
+                   Clk=Clk-1;
+                   Clk_x=PX[Clk];Clk_y=PY[Clk];
+                   document.getElementById("pc").value = Clk;
+
+                   var lang=document.OSMform.punkte.value.length;
+                   document.OSMform.punkte.value=document.OSMform.punkte.value.slice(0,lang-119);
+                   var lang=document.OSMform.strecken.value.length;
+                   document.OSMform.strecken.value=document.OSMform.strecken.value.slice(0,lang-77);
+                   MyVect.removeFeatures([stp[Clk]]);
+                   }
+               else{document.OSMform.punkte.value="Backstep überzogen!"+"\n"+"Start bestätigen"+"\n"+ "oder neu wählen"};
+      }; 
+//-------------------------------------------------------------------------------------------
+// trak24   MakeGPX called by Button-Panel Track-Anzeige HD-Header BK-Backstep clr-CLEARBUTTON 
+//-------------------------------------------------------------------------------------------
+  function MakeGPX(){
+      document.OSMform.punkte.value=gpx1+"\n"+gpx2+"\n"+gpx3+('000000'+(pct-1)).slice(-6)+"\n"+document.OSMform.punkte.value+gpx4+"\n";
+      }; 
+//-------------------------------------------------------------------------------------------
+// trak25   ResetCalc called by OSMyMap over SWT-Switch-Status for Track-Editor Display
+//-------------------------------------------------------------------------------------------
+  function ResetCalc(){document.getElementById("Hoe").value = MyMap.getZoom();
+      var pmx=pct;
+      txdat=document.getElementById("txdat").value;
+      txtim=document.getElementById("txtim").value;
+
+      Clk=0;distsum=0;minu=0;sek=0;pct=0;
+      document.getElementById("pc").value = pct;
+      document.OSMform.punkte.value="";
+      document.OSMform.strecken.value="plot with only 1 layer open!";
+      document.OSMform.text.value="" ;  
+      // document.OSMform.test.value="";
+      document.getElementById("dS").value = ".";
+      for(var i=0;i<pmx;i++){MyVect.removeFeatures([stp[i]])};
+      };
+//-------------------------------------------------------------------------------------------
+// calc26 Rundungen und Azimuth-Vorzeichen called by OSMDist,OSMGrid,EVALvct,OSMyMap,Anzeige
+//-------------------------------------------------------------------------------------------
+  function rund_5(zal) {
+       var zz=rund(zal,5); 
+           zz='        '+zz+0.000001;
+       var dz=zz.indexOf('.');
+       return (zz+'000000').slice(dz-4,dz+6)
+       };
+  function rund_6(zal) {
+       var zz=rund(zal,6); 
+           zz='        '+zz+0.0000001;
+       var dz=zz.indexOf('.');
+       return (zz+'000000').slice(dz-4,dz+7)
+       };
+  function rund(zal, dez) {
+        zal = parseFloat(zal);
+        if (!zal) return 0;
+        dez = parseInt(dez);
+        if (!dez) dez=0;
+        var fak = Math.pow(10,dez);
+        return Math.round(zal * fak)/fak;
+        };
+  function rond(zal, dez, stz) {
+        zal = parseFloat(zal);
+        if (!zal) return 0;
+        dez = parseInt(dez);
+        if (!dez) dez=0;
+        var fak = Math.pow(10,dez);
+        return ("0000000000" + Math.round(zal * fak)/fak).slice(stz); 
+        };
+  function gaz(azimu) {
+        if ( azimu ==   0) { return 180 };
+        if ( azimu == 180) { return 0 };
+        if ( azimu > 180)  { return azimu - 180 };
+        if ( azimu < 180)  { return azimu + 180 };
+        };
+
+//------------------------------------------------------------------------------------------------------------------------------
+//           Code (c) RWK - 2007-2022   OPENSTREET LAYERS
+//------------------------------------------------------------------------------------------------------------------------------
+</script>
+<body onload="OSMinit()";>
+<form name=OSMform>
+<div id="Menu" style="position:absolute;top:1px;left:1px;width:600px; height: 950px">
+<script>-----------------------------------------------------------------------------------------------</script>
+<script>          Input-Button-Panel z-Hoehe , Open-Mapwahl , f0-1-2-3-4-Textarea und Display-Screen   </script>
+<script>-----------------------------------------------------------------------------------------------</script>
+<table bgcolor="#DDEEFF" cellpadding="0" cellspacing="0" border="0">
+<tr><td>z</td><td><input id="Hoe" value=""  name="Hoe"  size="1" >
+            <input id="Mrun" value="Open" onClick="OSMrun()" type="button">
+            <input id="Swit" value="f0" onClick="Format()" type="button"></td></tr>
+</table>
+<script>-----------------------------------------------------------------------------------------------</script>
+<script>          Input-Panel OSMap-Origin-Coords , Track-BEISP-Datei ,AUSW-Auswertungsbeispiel-Datei  </script>
+<script>-----------------------------------------------------------------------------------------------</script>
+<table>
+<tr><td>x</td><td><input id="NewLng" value="" name="NewLng" size="4">&nbsp;</td>
+    <td bgcolor="silver"><A href="gpx-trackBeisp.htm" target="_self"><center>Beisp</center></A></td></tr>
+<tr><td>y</td><td><input id="NewLat" value="" name="NewLat" size="4"></td>
+    <td bgcolor="pink"><A href="gpx-trackAusw.htm" target="_self"><center>Ausw</center></A></td></tr>
+</table>
+<script>-----------------------------------------------------------------------------------------------</script>
+<script>          Button-Input-Panel Map-Wahl , Trak-Ausgabe , str-trich , col-Farbe                   </script>
+<script>-----------------------------------------------------------------------------------------------</script>
+<table>
+<tr><td><input id="Wahl" value="Map" onClick="OSMwahl()" type="button">
+        <input id="osm" value="wahl" size="1"></td>
+<td>str<input id="Stro" value="3" size="1"></td>  
+</tr>         
+<tr><td><input id="Trak" value="Tr" onClick="OSMtrack()" type="button">
+        <input id="Plot" value="0" size="1"></td>      
+<td>col<input id="Tcol" value="1" size="1"></td>
+</tr>               
+</table>
+<script>-----------------------------------------------------------------------------------------------</script>
+<script>          Button-Panel org-ORIGIN,SWZ-Switch-Button                                            </script>
+<script>-----------------------------------------------------------------------------------------------</script>
+<table bgcolor="#BBEEFF" cellpadding="0" cellspacing="0" border="0">
+<tr><td>Re</td>
+  <td><input value="&nbsp;!Origin" onClick="OSMOrg()" id="Org_" type="button"></td>
+  <td>&nbsp;1&nbsp;</td><td><input id="SwZ" value="&nbsp;( - )" onClick="SWZ()" type="button"></td>
+</tr>
+<script>-----------------------------------------------------------------------------------------------</script>
+<script>    1     Button-Panel trk-Track,exc-EXCHANGE,GO1-GoogleMaps                                   </script>
+<script>-----------------------------------------------------------------------------------------------</script>
+<tr><td>trk</td><td><input id="Trk" value="" size="4"></td>
+    <td>&nbsp;2</td><td><input id="eXc" value="exc" onClick="OSMExc()" type="button"></td></tr>
+<tr><td>&nbsp;x</td><td><input id="OldLng" value=""size="4"></td>
+    <td>&nbsp;3&nbsp;</td><td><input value="&nbsp;G.1" onClick="GO1Map()" type="button"></td></tr>
+<tr><td>&nbsp;y</td><td><input id="OldLat" value="" name="OldLat" size="4"></td>
+    <td></td><td></td></tr>
+</table>
+<table>
+<script>-----------------------------------------------------------------------------------------------</script>
+<script>    2     Button-Panel Navigation Hi,N,Street-maps                                             </script> 
+<script>-----------------------------------------------------------------------------------------------</script>
+<tr><td bgcolor="white"><center><input id="HI" value="!Hi"      onClick="OSMTaste(69)" type="button"></center></td><td>.</td>
+    <td bgcolor="white">&nbsp;<input id="NO" value="&nbsp;N&nbsp;"   onClick="OSMTaste(82)" type="button">&nbsp;</td>
+    <td bgcolor="aqua"><A href="StreetV9_Dat.htm" target="_self"><center>maps</center></A></td> 
+</tr>
+<script>-----------------------------------------------------------------------------------------------</script>
+<script>    3     Button-Panel Navigation W,E,S,(osm)topo-map                                          </script>
+<script>-----------------------------------------------------------------------------------------------</script>
+<tr><td bgcolor="white"><center><input id="WE" value="&nbsp;W&nbsp;" onClick="OSMTaste(68)" type="button"></center></td><td>.</td>
+    <td bgcolor="white">&nbsp;<input id="ES" value="&nbsp;E&nbsp;"   onClick="OSMTaste(70)" type="button">&nbsp;</td>
+    <td bgcolor="aqua"><a href="openosm48-8-12.htm" target="_blank"><center>tosm</center></a></td>
+</tr>
+<script>-----------------------------------------------------------------------------------------------</script>
+<script>    4     Button-Panel Navigation LO,S,edit-Textarea                                           </script>
+<script>-----------------------------------------------------------------------------------------------</script>
+<tr><td bgcolor="white"><center><input id="LO" value="!Lo"      onClick="OSMTaste(86)" type="button"></center></td><td>.</td>
+    <td bgcolor="white">&nbsp;<input id="SU" value="&nbsp;S&nbsp;"   onClick="OSMTaste(67)" type="button">&nbsp;</td>
+    <td bgcolor="aqua"><a href="Tab.htm" target="_blank"><center>edit</center></a></td>
+</tr>
+</table>
+<script>-----------------------------------------------------------------------------------------------</script>
+<script>    5     Button-Panel Track-Anzeige HD-Header BK-Backstep clr-CLEARBUTTON                     </script>
+<script>-----------------------------------------------------------------------------------------------</script>
+<table>
+<tr><td></td></tr>
+<tr><table bgcolor="#CCAAFF">
+<tr><td><input id="Gpx" value="HD" onClick="MakeGPX()" type="button">   </td>
+    <td><input id="Stp" value="BK" onClick="BakStep()" type="Button">   </td>
+    <td><input id="Rst" value="clr" onClick="ResetCalc()" type="Button"></td></tr>
+<tr><td><input id="Lay" value= "0" size="1"></td>
+    <td>Lays</td><td><input id="pnr" value="0" size="1"></td>
+<tr><td><input id="pc"  value="pzahl" size="1">         </td>
+    <td><input id="Vec" value="plo" onClick="PLO_Taste()" type="button">   </td>
+    <td><input id="Pik" value="pik" onClick="PIK_Taste()" type="button"> </td></tr>
+</table>      
+</tr>
+<script>-----------------------------------------------------------------------------------------------</script>
+<script>    6     Track-Ausgabe in Textarea als GPX-Koordinaten-Liste                                  </script>
+<script>-----------------------------------------------------------------------------------------------</script>
+<table  bgcolor="#DDEEFF" cellpadding="0" cellspacing="0" border="0">
+<tr><td><div>
+<TEXTAREA id="punkte" rows="4" cols="120" wrap="virtual"></TEXTAREA>
+</div></td></tr>
+</table>
+<script>-----------------------------------------------------------------------------------------------</script>
+<script>    7     Track-Ausgabe in Textarea Polar-Vektoren-Strecke-Kurswinkel Paare                    </script>           
+<script>-----------------------------------------------------------------------------------------------</script>
+<table  bgcolor="#DDEEFF" cellpadding="0" cellspacing="0" border="0">
+<tr><td><div>
+<TEXTAREA id="strecken" rows="4" cols="80" wrap="virtual">plot with only 1 layer open!</TEXTAREA>
+</div></td></tr>
+</table>
+<script>-----------------------------------------------------------------------------------------------</script>
+<script>     8          GPX-Textarea-Template Hoehe Geschw. Startzeit                                  </script> 
+<script>-----------------------------------------------------------------------------------------------</script>
+<table  bgcolor="#DDEEFF" cellpadding="0" cellspacing="0" border="0">
+<tr><td>h<input id="Alti" value="661" size="1"></td>
+    <td>v<input id="Vkmh" value="15" size="1"></td>
+    <td>tim<input id="txtim" value="00:00:00" size="4"></td>
+    <td>dat<input id="txdat" value="2022-10-05T" size="7"></td>
+</tr>
+</table>
+<script>-----------------------------------------------------------------------------------------------</script>
+<script>     9          Points-of-Interest Option value spin button                                             </script>
+<script>-----------------------------------------------------------------------------------------------</script>
+<table  bgcolor="#CCAAFF" cellpadding="0" cellspacing="0" border="0">
+<tr><td>S</td><td><input id="dS" value="" name="dS" size="15"></td></tr>
+<tr><td></td></tr><table>
+<tr><td>      
+<select id="Owal" onChange="OSMSprung(selectedIndex)" style="WIDTH:150px">
+              <option value=000>000 gnd Zero                               
+              <option value=001>001 TUT                                
+              <option value=002>002 FESSENHEIM AKW                 
+              <option value=003>003 LANDSTUHL SATC   
+              <option value=004>004 SPANGDAHLEM AFB               
+              <option value=005>005 NORDHOLZ             
+              <option value=006>006 JEVER                
+              <option value=007>007 LEEUWARDEN         
+              <option value=008>008 BIGGIN HILL             
+              <option value=009>009 WATTISHAM               
+              <option value=010>010 WOODBRIDGE                 
+              <option value=011>011 SCULTHORPE                               
+              <option value=012>012 MARHAM                                
+              <option value=013>013 HONINGTON                                
+              <option value=014>014 WYTON                 
+              <option value=015>015 LAKENHEATH                   
+              <option value=016>016 LOSSIEMOUTH               
+              <option value=017>017 KHOMEINI LPAD
+              <option value=018>018 NATANZ NUKES  
+              <option value=019>019 LFMX-Zone PA               
+              <option value=020>020 Pylones
+              <option value=021>021 Colette      
+              <option value=022>022 Tole Ondulee
+              <option value=023>023 Vaumuse Sud
+              <option value=024>024 Vaumuse Nord
+              <option value=025>025 Authon Sud                
+              <option value=026>026 Authon Nord
+              <option value=027>027 Auribeau
+              <option value=028>028 Monges    
+              <option value=029>029 Clot Ginoux
+              <option value=030>030 La Blanche
+              <option value=031>031 Dormillouse
+              <option value=032>032 Morgon
+              <option value=033>033 Blayeul  
+              <option value=034>034 Ubac          
+              <option value=035>035 3 Eveches              
+              <option value=036>036 Caduc           
+              <option value=037>037 Carton
+              <option value=038>038 Denjuan          
+              <option value=039>039 Cheval Blanc
+              <option value=040>040 Coupe          
+              <option value=041>041 Cousson
+              <option value=042>042 Puimichel Est
+              <option value=043>043 Puimichel Ouest
+              <option value=044>044 Les Mees                         
+              <option value=045>045 Peking Central         
+              <option value=046>046 Muye Helicopter Base 
+              <option value=047>047 Yanyang New City Area  
+              <option value=048>048 Tianhe Air Base       
+              <option value=049>049 Delingha Headquarters  
+              <option value=050>050 Delingha Ammo Depots      
+              <option value=051>051 Anquin Hong-6 Air Base 
+              <option value=052>052 Xia H6-Base&Missile Depots  
+              <option value=053>053 Dingxin Air Base       
+              <option value=054>054 Falklands AFB          
+              <option value=055>055 Punta Arenas           
+              <option value=056>056 Ushuala/Beagle Canal  
+              <option value=057>057 Puerto Montt           
+              <option value=058>058 Potosi                
+              <option value=059>059 Cochabamba             
+              <option value=060>060 MachuPicchu           
+              <option value=061>061 Panama Canal Zone      
+              <option value=062>062 Houston               
+              <option value=063>063 Greymouth / N.Z.       
+              <option value=064>064 Attu-Station/Aleutes  
+              <option value=065>065 Alaska Oilfields       
+              <option value=066>066 Macquarie Island /N.Z.
+              <option value=067>067 Amsterdam Island /RF   
+              <option value=068>068 Crozet Island /FR     
+              <option value=069>069 Prince Edward Island   
+              <option value=070>070 Rapa / Iles australes   
+              <option value=071>071 Mururoa Atoll          
+              <option value=072>072 Solomon Island       
+              <option value=073>073 Nanaimo/Vancouver I.   
+              <option value=074>074 Smolensk Aircraft-JSC
+              <option value=075>075 Murmansk/Polijarnij    
+              <option value=076>076 Luke AFB / Arizona  
+              <option value=077>077 Tucson/Davis M. AFB    
+              <option value=078>078 Pryor Mountain / Mont.
+              <option value=079>079 USS Midway-Display     
+              <option value=080>080 USS Missouri-Display  
+              <option value=081>081 Beaufort-Sea-Pipeline  
+              <option value=082>082 Marzuq Market / Libya 
+              <option value=083>083 Sahara Oil / Libya     
+              <option value=084>084 Tamanrasset / Algeria 
+              <option value=085>085 Corbongou / Rep.du Togo
+              <option value=086>086 Bering Sea Outpost    
+              <option value=087>087 Nunavut Outpost        
+              <option value=088>088 Nuuk(Godthab)/Greenland
+              <option value=089>089 Narsarsuaq /Greenland  
+              <option value=090>090 Tasiilaq /Greenland   
+              <option value=091>091 Spitzbergen            
+              <option value=092>092 Old Diamond-hole in Mirnyy                
+              <option value=093>093 The New Diamond-hole...
+              <option value=094>094 Chalna AFB            
+              <option value=095>095 Sankt Petersburg       
+              <option value=096>096 Rzhev AFB             
+              <option value=097>097 Moskva                 
+              <option value=098>098 Tour Eiffel        
+              <option value=099>099 Colosseum                  
+              <option value=100>100 LFMX-StAU 460m
+              <option value=101>101 LFMX-StAU 460m
+              <option value=102>102 SEDERON   750m
+              <option value=103>103 NOSSAGE   715m
+              <option value=104>104 LARAGNE   570m
+              <option value=105>105 NOYERS    550m
+              <option value=106>106 VALENTY   570m
+              <option value=107>107 LA-MOTTE  650m
+              <option value=108>108 ESPINASSE 650m
+              <option value=109>109 LES-CROTS 780m
+              <option value=110>110 SEYNE    1200m
+              <option value=111>111 MARCOUX X 700m
+              <option value=112>112 MARCOUX 2 800m
+              <option value=113>113 MARCOUX 3 700m
+              <option value=114>114 THORAME  1100m
+              <option value=115>115 BARREME   780m
+              <option value=116>116 LA-MURE   930m
+              <option value=117>117 LFTP-PUIM 769m
+              <option value=118>118 LFNS-SIST 540m
+              <option value=119>119 LFMX-ZPA  l000
+              <option value=110>120 Pylones   1200
+              <option value=121>121 Colette   1300
+              <option value=122>122 ToleOndul 1350
+              <option value=123>123 Vaumuse S 1400
+              <option value=124>124 Vaumuse N 1500
+              <option value=125>125 Authon  S 1800
+              <option value=126>126 Authon  N 1750
+              <option value=127>127 Auribeau  1900
+              <option value=128>128 Monges    2200
+              <option value=129>129 ClotGinoux2300
+              <option value=120>130 LaBlanche 2600
+              <option value=131>131 Dormillous2600
+              <option value=132>132 Morgon    2600
+              <option value=133>133 Blayeul   2500
+              <option value=134>134 Ubac      2100
+              <option value=135>135 3 Eveches 2800
+              <option value=136>136 Caduc     2800
+              <option value=137>137 Carton    2300
+              <option value=138>138 Denjuan   2300
+              <option value=139>139 ChevalBlan2500
+              <option value=130>140 Coupe     2100
+              <option value=141>141 Cousson   1700
+              <option value=142>142 PuimichelE1200
+              <option value=143>143 PuimichelW1200
+              <option value=144>144 Penitents 1000
+              <option value=145>145 Lyubimovka/Krm
+              <option value=146>146 Katcha    /Krm
+              <option value=147>147 Fedorivka /Krm
+              <option value=148>148 Sebastopol/Krm
+              <option value=149>149 Baherove  /Krm
+              <option value=150>150 Taganrog /Azov
+              <option value=151>151 DonetskAirport
+              <option value=152>152 Tank-Park/Kamn
+              <option value=153>153 AmmoPlant/Kamn
+              <option value=154>154 Luhans'k Airp.
+              <option value=155>155 Zaporijia AKW
+              <option value=156>156 BilaTserkvaAFB
+              <option value=157>157 Vasylkiv   AFB
+              <option value=158>158 Antonov / Kiev
+              <option value=159>159 Marculesti AFB
+              <option value=160>160 Borcea   RoAFB
+              <option value=161>161 Kaliningrad AB
+              <option value=162>162 Ostrov     AFB
+              <option value=163>163 Pskov      AFB
+              <option value=164>164 Rovaniemi fiAF
+              <option value=165>165 Pirkkala  fiAF
+              <option value=166>166 Tikkakoski AFB
+              <option value=167>167 Rissala    AFB
+              <option value=168>168 Uppsala /Aerna
+              <option value=169>169 Karlsborg  AFB
+              <option value=170>170 Lulea      AFB
+              <option value=171>171 Kallax HeliAFB
+              </select>
+</td></tr>
+<script>-----------------------------------------------------------------------------------------------</script>
+<script>      10                      Fadenkreuz Balken Maßstab                                        </script>
+<script>-----------------------------------------------------------------------------------------------</script>
+<tr><td>x:<input id="Ddx" value="" name="Ddx" size="3"><input id="Gdx" value="" name="Gdx" size="4"></td><td></td></tr>
+<tr><td>y:<input id="Ddy" value="" name="Ddy" size="3"><input id="Gdy" value="" name="Gdy" size="4"></td><td></td></tr>
+</table></td></tr>
+<tr><td>
+<TEXTAREA id="text" rows="4" cols="120" wrap="virtual"></TEXTAREA></td></tr>
+<tr><td>
+<TEXTAREA id="test" rows="4" cols="120" wrap="virtual"></TEXTAREA></td></tr>
+</table>
+</font>
+</td>
+</tr>
+</table>
+</div>
+<script>-----------------------------------------------------------------------------------------------</script>
+<script>      11                     OSM-Map Display Screen                                            </script>
+<script>-----------------------------------------------------------------------------------------------</script>
+<div id="divMap" style="position:absolute;top:0px;left:162px;width:1800px; height: 1000px"></div>
+</form>
+</body>
+</html>
