@@ -1,5 +1,6 @@
 // gpxmap_add1_03.js  47.98874/7.85619 https://www.google.com/maps/@44.064146,5.979978,13z/data=!3m1!1e3
-
+// Siehe _blank Grau256x256
+// 01-01-27_22h27 flag1
 "use strict";
 //Alt: https://sgx.geodatenzentrum.de/wmts_topplus_open/...Neu: https://wheregroup.com{z}/{x}/{y}.png
 
@@ -26,7 +27,15 @@ JS.Map = function(makemap) {
 
       this.baseLayers = {}; 
 
-      this.baseLayers["OSM"] = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
+// 01-01-27_22h27 flag1
+
+      this.baseLayers["OSM"] = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+	    maxZoom: 17,
+	    attribution: mycp+'<a href="https://opentopomap.org">OpenTopo</a>',
+	    referrerPolicy: 'strict-origin'
+      });
+
+      this.baseLayers["TOP"] = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
 	    maxZoom: 17,
 	    attribution: mycp+'<a href="https://opentopomap.org">OpenTopo</a>',
 	    referrerPolicy: 'strict-origin'
@@ -43,10 +52,10 @@ JS.Map = function(makemap) {
 //	    attribution: mycp+'&copy; <a href="https://openstreetmap.org">OpenStreetMap</a> contributors'
 //      });
 //
-//      this.baseLayers["OSMDE"] = L.tileLayer('https://{s}://{z}/{x}/{y}{r}.png', {
+//    this.baseLayers["OSMDE"] = L.tileLayer('https://{s}://{z}/{x}/{y}{r}.png', {
 //	    maxZoom: 19,
-//          attribution: mycp+'&copy; <a href="https://openstreetmap.org">OpenStreetMap</a> contributors &copy; <a href="https://carto.com">CARTO</a>'
-//      });
+//       attribution: mycp+'&copy; <a href="https://openstreetmap.org">OpenStreetMap</a> contributors &copy; <a href="https://carto.com">CARTO</a>'
+//     });
 //
 //	this.baseLayers["TopPlusOpen"] = L.tileLayer('https://sgx.geodatenzentrum.de/wmts_topplus_open/tile/1.0.0/web/default/WEBMERCATOR/{z}/{y}/{x}.png', {
 //		maxZoom: 18,

@@ -1,6 +1,7 @@
-// gpxmap_add1.js
+// gpxmap_add1_03.js  47.98874/7.85619 https://www.google.com/maps/@44.064146,5.979978,13z/data=!3m1!1e3
 
 "use strict";
+//Alt: https://sgx.geodatenzentrum.de/wmts_topplus_open/...Neu: https://wheregroup.com{z}/{x}/{y}.png
 
 window.JS = window.JS || {};
 
@@ -21,78 +22,78 @@ JS.Map = function(makemap) {
 
 	// Map anlegen
 
-      const mycp = '<a href="https://www.google.com/maps/@48,8,5000m/data=!3m1!1e3" title="gm">GM</a> | ';
+      const mycp = '<a href="https://xylokopa.github.io" title="gm">IO</a> | ';
 
+      this.baseLayers = {}; 
 
-	this.baseLayers = {}; 
+      this.baseLayers["OSM"] = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
+	    maxZoom: 17,
+	    attribution: mycp+'<a href="https://opentopomap.org">OpenTopo</a>',
+	    referrerPolicy: 'strict-origin'
+      });
 
-	this.baseLayers["Open Topo"] = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
-		maxZoom: 17,
-		attribution: mycp+'<a href="https://opentopomap.org/#map=8/48/8">OpenTopo</a>'
-	});
-
-	this.baseLayers["Satellit"] = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-		maxZoom: 21,
-		attribution: mycp+'<a href="https://www.esri.com/">Esri</a>'
-	});
+//      this.baseLayers["Satellit"] = L.tileLayer('https://arcgisonline.com{z}/{y}/{x}', {
+//	    maxZoom: 18,
+//	    attribution: mycp+'<a href="https://esri.com">Esri</a>',
+//	    referrerPolicy: 'strict-origin'
+//      });
+//
+//      this.baseLayers["Open Topo"] = L.tileLayer('https://openstreetmap.org{z}/{x}/{y}.png', {
+//	    maxZoom: 19,
+//	    attribution: mycp+'&copy; <a href="https://openstreetmap.org">OpenStreetMap</a> contributors'
+//      });
+//
+//      this.baseLayers["OSMDE"] = L.tileLayer('https://{s}://{z}/{x}/{y}{r}.png', {
+//	    maxZoom: 19,
+//          attribution: mycp+'&copy; <a href="https://openstreetmap.org">OpenStreetMap</a> contributors &copy; <a href="https://carto.com">CARTO</a>'
+//      });
+//
+//	this.baseLayers["TopPlusOpen"] = L.tileLayer('https://sgx.geodatenzentrum.de/wmts_topplus_open/tile/1.0.0/web/default/WEBMERCATOR/{z}/{y}/{x}.png', {
+//		maxZoom: 18,
+//		attribution: mycp+'<a href="https://www.bkg.bund.de/SharedDocs/Produktinformationen/BKG/DE/P-2017/170922-TopPlus-Web-Open.html">BKG</a>',referrerPolicy: 'strict-origin'});
 	
-	this.baseLayers["OSM"] = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-		maxZoom: 19,
-		attribution: mycp+'<a href="https://www.openstreetmap.org/">OpenStreetMap</a>'
-	});
-
-	this.baseLayers["OSMDE"] = L.tileLayer('https://{s}.tile.openstreetmap.de/tiles/osmde/{z}/{x}/{y}.png', {
-		maxZoom: 19,
-		attribution: mycp+'<a href="https://www.openstreetmap.org/">OpenStreetMap</a>'
-	});
-
-	this.baseLayers["TopPlusOpen"] = L.tileLayer('https://sgx.geodatenzentrum.de/wmts_topplus_open/tile/1.0.0/web/default/WEBMERCATOR/{z}/{y}/{x}.png', {
-		maxZoom: 18,
-		attribution: mycp+'<a href="https://www.bkg.bund.de/SharedDocs/Produktinformationen/BKG/DE/P-2017/170922-TopPlus-Web-Open.html">BKG</a>'
-	});
-	
-	// https://tileserver.4umaps.com/${z}/${x}/${y}.png
-	// zoomlevel 16
-	// https://www.4umaps.com/
+// https://tileserver.4umaps.com/${z}/${x}/${y}.png
+// zoomlevel 16
+// https://www.4umaps.com/
 	
 	if(JS.gpxmap.OSM_Cycle_Api_Key && JS.gpxmap.OSM_Cycle_Api_Key.length>0) {
 		this.baseLayers["Cycle"] = L.tileLayer('https://{s}.tile.thunderforest.com/cycle/{z}/{x}/{y}.png?apikey='+JS.gpxmap.OSM_Cycle_Api_Key, {
 			maxZoom: 22,
-			attribution: mycp+'<a href="https://www.thunderforest.com/" target="_blank">OpenCycleMap</a><a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank">CC</a>'
-		});
+			attribution: mycp+'<a href="https://www.thunderforest.com/" target="_blank">OpenCycleMap</a><a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank">CC</a>',referrerPolicy: 'strict-origin'});
 	}
 
 	if(JS.gpxmap.OSM_Landscape_Api_Key && JS.gpxmap.OSM_Landscape_Api_Key.length>0) {
 		this.baseLayers["Landscape"] = L.tileLayer('https://{s}.tile.thunderforest.com/landscape/{z}/{x}/{y}.png?apikey='+JS.gpxmap.OSM_Landscape_Api_Key, {
 			maxZoom: 22,
-			attribution: mycp+'<a href="https://www.thunderforest.com/" target="_blank">OpenLandscapeMap</a><a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank">CC</a>'
+			attribution: mycp+'<a href="https://www.thunderforest.com/" target="_blank">OpenLandscapeMap</a><a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank">CC</a>',referrerPolicy: 'strict-origin'
 		});
 	}
 
 	if(JS.gpxmap.OSM_Outdoors_Api_Key && JS.gpxmap.OSM_Outdoors_Api_Key.length>0) {
 		this.baseLayers["Outdoors"] = L.tileLayer('https://{s}.tile.thunderforest.com/outdoors/{z}/{x}/{y}.png?apikey='+JS.gpxmap.OSM_Outdoors_Api_Key, {
 			maxZoom: 22,
-			attribution: mycp+'<a href="https://www.thunderforest.com/" target="_blank">OpenOutdoorsMap</a><a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank">CC</a>'
+			attribution: mycp+'<a href="https://www.thunderforest.com/" target="_blank">OpenOutdoorsMap</a><a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank">CC</a>',referrerPolicy: 'strict-origin'
 		});
 	}
 
 	this.baseLayers[JS.gpxmap.strings[JS.gpxmap.parameters.doclang].noMap]= L.tileLayer(JS.gpxmap.Path+"Icons/Grau256x256.png", { 
 		maxZoom: 22,
-		attribution: mycp
+                attribution: mycp+'<a href="https://www.google.com/maps/@44.064146,5.979978,13z/data=!3m1!1e3" target="_blank" rel="noopener">GoogleMP</a>',
+	        referrerPolicy: 'strict-origin'
 	});
 
 	this.overlayLayers = {}; 
 
-	this.overlayLayers["Open Sea"] = L.tileLayer('https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png', {
-		attribution: '<a href="http://www.openseamap.org">OpenSeaMap</a>'
-	});
+//	this.overlayLayers["Open Sea"] = L.tileLayer('https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png', {
+//		attribution: '<a href="https://www.openseamap.org">OpenSeaMap</a>',referrerPolicy: 'strict-origin'
+//	});
 
 	this.overlayLayers["Hiking"] = L.tileLayer('https://tile.waymarkedtrails.org/hiking/{z}/{x}/{y}.png', {
-		attribution: '<a href="http://waymarkedtrails.org">Hiking</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC</a>)',
+		attribution: '<a href="https://waymarkedtrails.org">Hiking</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC</a>)',referrerPolicy: 'strict-origin'
 	});
 	
 	this.overlayLayers["Cycling"] = L.tileLayer('https://tile.waymarkedtrails.org/cycling/{z}/{x}/{y}.png', {
-		attribution: '<a href="http://waymarkedtrails.org">Cycling</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC</a>)',
+		attribution: '<a href="https://waymarkedtrails.org">Cycling</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC</a>)',referrerPolicy: 'strict-origin'
 	});
 
 	// ['hiking', 'cycling', 'mtb', 'skating', 'slopes', 'riding'];

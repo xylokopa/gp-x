@@ -1,5 +1,5 @@
 // gpxmap_add2_02.js 20-11-26
-
+// Siehe noMap: "32pix",
 "use strict";
 
 window.JS = window.JS || {};
@@ -293,7 +293,7 @@ JS.gpxmap.strings.de = {
 	zb: "Zoom back",
 	frage_datenschutz_gm: "Google_Api OK?",
 	antwort_datenschutz_gm: "Google API denied",
-	frage_datenschutz_osm: "OSM-Maps OK?",
+	frage_datenschutz_osm: "OSM-Maps herunterladen OK?",
 	antwort_datenschutz_osm: "OSM denied",
 	fullScreen: "Full Screen",
 	normalSize: "Normal Size",
@@ -345,7 +345,7 @@ JS.gpxmap.strings.en = {
 	zb: "Zoom back",
 	frage_datenschutz_gm: "Google API OK?",
 	antwort_datenschutz_gm: "Google API denied",
-	frage_datenschutz_osm: "OSM maps OK?",
+	frage_datenschutz_osm: "OSM maps herunterladen OK?",
 	antwort_datenschutz_osm: "OSM maps denied.",
 	fullScreen: "Full Screen",
 	normalSize: "Normal Size",
